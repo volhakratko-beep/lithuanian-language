@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 15</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" class="cur" aria-current="page" title="Урок 15">15</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 15 · Kada galėsiu atsiimti?</h1>
+  <div class="sub">Sėkmės! 2 · возврат и обмен, химчистка и ателье, аксессуары, сравнительная степень (-esnis), per + прилагательное, сантиметры</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «piniginė»?",["кошелёк","сумка","рюкзак","ремень"],0,"Piniginė — кошелёк; rankinė — сумка."],
+["Что значит «rankinė»?",["сумка","кошелёк","рюкзак","зонт"],0,"Rankinė — женская сумка (ranka — рука)."],
+["Что значит «kuprinė»?",["рюкзак","сумка","чемодан","кошелёк"],0,"Kuprinė — рюкзак."],
+["Что значит «skėtis»?",["зонт","ремень","шарф","очки"],0,"Skėtis — зонт."],
+["Что значит «diržas»?",["ремень","молния","карман","пуговица"],0,"Diržas — ремень."],
+["Что значит «laikrodis»?",["часы","кольцо","цепочка","серьги"],0,"Laikrodis — часы."],
+["Что значит «akiniai nuo saulės»?",["солнцезащитные очки","очки для чтения","линзы","часы"],0,"Nuo saulės — от солнца."],
+["Что значит «auskarai»?",["серьги","кольца","цепочки","часы"],0,"Auskarai — серьги."],
+["Что значит «žiedas»?",["кольцо","серьги","цепочка","браслет"],0,"Žiedas — кольцо."],
+["Что значит «šukos»?",["расчёска","зеркало","мыло","щётка"],0,"Šukos — расчёска."],
+["Что значит «saga»?",["пуговица","молния","карман","рукав"],0,"Saga — пуговица."],
+["Что значит «užtrauktukas»?",["молния","пуговица","карман","ремень"],0,"Užtrauktukas — молния."],
+["Что значит «kišenė»?",["карман","рукав","воротник","пояс"],0,"Kišenė — карман."],
+["Что значит «rankovė»?",["рукав","карман","пуговица","воротник"],0,"Rankovė — рукав."],
+["Что значит «patalynė»?",["постельное бельё","нижнее бельё","одежда","обувь"],0,"Patalynė — постельное бельё."],
+["Что значит «valykla»?",["химчистка","прачечная","ателье","мастерская"],0,"Valykla — химчистка; skalbykla — прачечная."],
+["Что значит «skalbykla»?",["прачечная","химчистка","ателье","магазин"],0,"Skalbti — стирать."],
+["Что значит «siuvykla»?",["ателье","химчистка","прачечная","рынок"],0,"Siuvykla — ателье; siuvėjas — портной."],
+["Что значит «taisykla»?",["мастерская по ремонту","магазин","склад","ателье"],0,"Taisykla — ремонтная мастерская."],
+["Что значит «dėmė»?",["пятно","дырка","складка","пуговица"],0,"Ant palaidinės yra dėmė — на блузке пятно."],
+["Кто такой «batsiuvys»?",["сапожник","портной","продавец","парикмахер"],0,"Batsiuvys — сапожник."],
+["Какое слово не относится к местам услуг?",["rankovė","valykla","siuvykla","skalbykla"],0,"Rankovė — рукав."],
+["Какое слово не относится к украшениям?",["kuprinė","žiedas","auskarai","grandinėlė"],0,"Kuprinė — рюкзак."],
+["Что значит «grąžinti»?",["вернуть","поменять","забрать","починить"],0,"Grąžinti — вернуть; pakeisti — поменять."],
+["Что значит «atsiimti»?",["забрать","отдать","оплатить","купить"],0,"Kada galėsiu atsiimti? — Когда я смогу забрать?"],
+["Что значит «patrumpinti»?",["укоротить","удлинить","расширить","сузить"],0,"Trumpas — короткий."],
+["Что значит «palenkti» (о брюках)?",["подшить","отгладить","выстирать","купить"],0,"Palenkti kelnes — подшить брюки."],
+["Что значит «pasisiūti»?",["сшить на заказ","починить","вернуть","купить готовое"],0,"Norėčiau pasisiūti suknelę — хочу сшить платье."],
+["Что значит «įsiūti»?",["вшить, пришить","распороть","погладить","укоротить"],0,"Įsiūti sagą — пришить пуговицу."],
+["Как сказать «слишком большой»?",["per didelis","labai didelis","didesnis","didelis"],0,"Per + прилагательное — «слишком»."],
+["«Batai per maži» значит…",["Ботинки слишком малы","Ботинки новые","Ботинки дорогие","Ботинки красивые"],0,"Per maži — слишком малы."],
+["Что значит «Kelnės per siauros»?",["Брюки слишком узкие","Брюки слишком длинные","Брюки слишком широкие","Брюки слишком дорогие"],0,"Siauras — узкий."],
+["Какое слово противоположно «platus»?",["siauras","ilgas","didelis","madingas"],0,"Platus — широкий; siauras — узкий."],
+["Какое слово противоположно «madingas»?",["senamadiškas","medinis","platus","trumpas"],0,"Madingas — модный; senamadiškas — старомодный."],
+["Что значит «auksinis»?",["золотой","серебряный","деревянный","кожаный"],0,"Auksas — золото."],
+["Сравнительная степень от «geras»:",["geresnis","gerasnis","geriausias","gerus"],0,"geras → geresnis."],
+["Сравнительная степень от «gražus»:",["gražesnis","gražiausias","gražesnė","gražus"],0,"gražus → gražesnis."],
+["Сравнительная степень от «didelė»:",["didesnė","didelesnė","didžiausia","didesnis"],0,"didelė → didesnė."],
+["Сравнительная степень от «pigi»:",["pigesnė","pigiausia","pigesnis","pigi"],0,"pigi → pigesnė."],
+["Сравнительная степень от «brangus»:",["brangesnis","brangiausias","brangesnė","brangus"],0,"brangus → brangesnis."],
+["Сравнительная степень от «maža»:",["mažesnė","mažiausia","mažesnis","mažas"],0,"maža → mažesnė."],
+["Сравнительная степень мн. ч. м. р. от «geri»:",["geresni","geresnės","geresnis","gerų"],0,"geri → geresni."],
+["Сравнительная степень мн. ч. ж. р. от «geros»:",["geresnės","geresni","geresnė","gerų"],0,"geros → geresnės."],
+["Ruda piniginė pigesnė ___ raudoną.",["už","negu","nuo","per"],0,"Сравнение: už + винительный или negu + именительный."],
+["Juodi bateliai gražesni ___ šie.",["negu","už","nuo","per"],0,"Negu + именительный: gražesni negu šie."],
+["Reikia ___ megztinio. (меньший)",["mažesnio","mažesnis","mažesnį","mažesniu"],0,"Reikia + родительный: mažesnio megztinio."],
+["Reikia ___ suknelės. (большая)",["didesnės","didesnė","didesnę","didesne"],0,"Родительный жен. р.: didesnės."],
+["Ar reikia ___ batų? (больших)",["didesnių","didesni","didesnius","didesniems"],0,"Родительный мн. ч.: didesnių batų."],
+["Reikia ___ kelnių. (темнее)",["tamsesnių","tamsesnės","tamsesnes","tamsesnėms"],0,"Родительный мн. ч.: tamsesnių kelnių."],
+["Palenkite ___ centimetrą. (1)",["vieną","vienas","viena","vieno"],0,"Винительный: vieną centimetrą."],
+["Palenkite ___ centimetrus. (2)",["du","dviejų","dviem","dvi"],0,"du centimetrus."],
+["Palenkite ___ centimetrus. (3)",["tris","trys","trijų","trims"],0,"trys → tris."],
+["Palenkite ___ centimetrus. (5)",["penkis","penki","penkių","penkiems"],0,"penki → penkis."],
+["Patrumpinkite kelnes ___ centimetrų. (10)",["dešimt","dešimties","dešimčiai","dešimtis"],0,"10 и больше: dešimt centimetrų."],
+["Kiek palenkti sijoną? — Apie ___ centimetrus.",["penkis","penkių","penki","penkiems"],0,"Apie penkis centimetrus — около пяти сантиметров."],
+["Kiek kainuoja išvalyti paltą? Какой падеж у «paltą»?",["винительный","родительный","именительный","дательный"],0,"Išvalyti + винительный (ką?)."],
+["Как спросить, когда можно забрать вещь?",["Kada galėsiu atsiimti?","Kiek kainuoja atsiimti?","Kodėl atsiimti?","Kur atsiimti kvitą?"],0,"Galėsiu — буду мочь (будущее время)."],
+["Ar turite pirkimo kvitą? — вопрос про…",["чек","размер","скидку","гарантию"],0,"Kvitas — чек."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 16.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 15 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
