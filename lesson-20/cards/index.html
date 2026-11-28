@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточки: урок 20 (литовский)</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--again:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--again:#fbbf24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:460px;padding:16px 16px 32px}
+h1{font-size:20px;margin:4px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stat{color:var(--muted);font-size:14px;margin:6px 0 10px;display:flex;justify-content:space-between}
+.scene{perspective:1000px;height:240px;margin-bottom:14px}
+.card{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.back{transform:rotateY(180deg)}
+.word{font-size:32px;font-weight:600;word-break:break-word}
+.word.long{font-size:22px}
+.sub{font-size:18px;color:var(--muted);margin-top:10px}
+.hint{color:var(--muted);font-size:13px;margin-top:14px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px;cursor:pointer}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.again{border-color:var(--again);color:var(--again)}
+.done{text-align:center;padding:50px 10px;border:1px dashed var(--line);border-radius:18px}
+.done b{font-size:22px;display:block;margin-bottom:8px}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools .btn{padding:10px;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.arrow{width:56px;height:48px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:22px;cursor:pointer}
+.arrow:disabled{opacity:.35;cursor:default}
+.pos{flex:1;text-align:center;color:var(--muted);font-size:15px}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" title="Урок 17">17</a><a href="../../lesson-18/" title="Урок 18">18</a><a href="../../lesson-19/" title="Урок 19">19</a><a href="../../lesson-20/" class="cur" aria-current="page" title="Урок 20">20</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Урок 20 · Ką mėgsti veikti laisvalaikiu?</h1>
+  <div class="row" id="cats"></div>
+  <div class="row" id="dirs"></div>
+  <div class="stat"><span id="left"></span><span id="known"></span></div>
+  <div id="stage"></div>
+  <div class="tools">
+    <button class="btn" id="shuffle">Перемешать</button>
+    <button class="btn" id="reset">Начать заново</button>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+var DATA=[];
+function add(cat,list,fn){list.forEach(function(x){var r=fn(x);DATA.push([r[0],r[1],cat])})}
+function id(x){return x}
+
+add("culture",[
+["laisvalaikis","свободное время"],["muzika","музыка"],["koncertas","концерт"],["opera","опера"],["baletas","балет"],["gitara","гитара"],["pianinas","пианино"],["fortepijonas","рояль"],
+["paroda","выставка"],["fotografija","фотография"],["paveikslas","картина"],["skulptūra","скульптура"],["teatras","театр"],["spektaklis, spektaklio","спектакль"],["kinas","кино"],["filmas","фильм"],
+["salė","зал"],["eilė","ряд; очередь"],["vieta","место"]
+],id);
+
+add("sport",[
+["sportas","спорт"],["stadionas","стадион"],["baseinas","бассейн"],["krepšinis, krepšinio","баскетбол"],["futbolas","футбол"],["tenisas","теннис"],["šaškės","шашки"],["šachmatai","шахматы"]
+],id);
+
+add("travel",[
+["kelionė","путешествие, поездка"],["lėktuvas","самолёт"],["bagažas","багаж"],["bagažo saugykla","камера хранения"],["kasa","касса"],["jūra","море"],["ežeras","озеро"],["upė","река"],["miškas","лес"],["kalnai","горы"],
+["kaimas","деревня"],["sodyba","усадьба, дача"],["vasara","лето"],["ruduo, rudens","осень"],["žiema","зима"],["pavasaris, pavasario","весна"],["labai","очень"],["labiau","больше, сильнее"]
+],id);
+
+add("verbs",[
+["mėgti, mėgsta, mėgo","любить"],["patikti, patinka, patiko","нравиться"],["veikti, veikia, veikė","делать"],["pailsėti, pailsi, pailsėjo","отдохнуть"],["mokėti, moka, mokėjo","уметь"],
+["klausyti, klauso, klausė (ko?)","слушать"],["šokti, šoka, šoko","танцевать"],["dainuoti, dainuoja, dainavo","петь"],["groti, groja, grojo (kuo?)","играть (на инструменте)"],
+["žaisti, žaidžia, žaidė (ką? kuo?)","играть"],["žiūrėti, žiūri, žiūrėjo (ką?)","смотреть"],["sportuoti, sportuoja, sportavo","заниматься спортом"],["plaukioti, plaukioja, plaukiojo","плавать"],
+["bėgioti, bėgioja, bėgiojo","бегать"],["slidinėti, slidinėja, slidinėjo","кататься на лыжах"],["važinėti, važinėja, važinėjo","ездить, кататься"],["eiti pasivaikščioti","пойти погулять"],
+["keliauti, keliauja, keliavo","путешествовать"],["skristi, skrenda, skrido","лететь"],["grįžti, grįžta, grįžo","вернуться"],["grybauti, grybauja, grybavo","собирать грибы"],["žvejoti, žvejoja, žvejojo","рыбачить"]
+],id);
+
+add("phrases",[
+["Ką mėgstate veikti laisvalaikiu? — Mėgstu klausyti muzikos.","Что вы любите делать в свободное время? — Люблю слушать музыку."],["Ką paprastai darote savaitgalį? — Bėgioju parke, skaitau knygą.","Что вы обычно делаете в выходные? — Бегаю в парке, читаю книгу."],
+["Ar tau patinka šokti? — Man labiau patinka dainuoti.","Тебе нравится танцевать? — Мне больше нравится петь."],["Ar jūs mokate žaisti tenisą? — Šiek tiek. / Ne, nemoku.","Вы умеете играть в теннис? — Немного. / Нет, не умею."],
+["Einame penktadienį į spektaklį! — Einame!","Идём в пятницу на спектакль! — Идём!"],["Gal nori nueiti į fotografijų parodą? — Žinoma, labai noriu.","Хочешь пойти на фотовыставку? — Конечно, очень хочу."],
+["Ar tau patiko koncertas? — Taip, labai. / Nelabai. / Visai nepatiko.","Тебе понравился концерт? — Да, очень. / Не очень. / Совсем не понравился."],["Ką veiksi per atostogas? — Važiuosiu į kalnus slidinėti.","Что будешь делать в отпуск? — Поеду в горы кататься на лыжах."],
+["Kaip tau patinka keliauti? — Man patinka skristi lėktuvu.","Как тебе нравится путешествовать? — Мне нравится летать на самолёте."],["Kada išvažiuojate į kelionę? — Antradienį. — Geros kelionės!","Когда уезжаете в поездку? — Во вторник. — Счастливого пути!"],
+["Kada atostogausite? — Kitą savaitę važiuojame prie jūros.","Когда будете в отпуске? — На следующей неделе едем к морю."],["Gerai pailsėkite! — Ačiū!","Хорошо отдохните! — Спасибо!"],["Kada grįžote iš kelionės? — Prieš dvi dienas.","Когда вернулись из поездки? — Два дня назад."],
+["Kiek laiko autobusas važiuoja į Kauną? — Valandą trisdešimt minučių.","Сколько автобус едет до Каунаса? — Час тридцать минут."],["Kur galiu palikti bagažą? — Bagažo saugykloje.","Где можно оставить багаж? — В камере хранения."],
+["Važiuokime savaitgalį prie jūros!","Давайте поедем на выходные к морю!"],["Prašom du bilietus į filmą šeštą valandą.","Дайте два билета на фильм на шесть часов."],["Ar septinta eilė, devinta ir dešimta vietos tinka?","Подойдут седьмой ряд, девятое и десятое места?"]
+],id);
+
+add("moka",[
+["aš","moku"],["tu","moki"],["jis, ji","moka"],["mes","mokame"],["jūs","mokate"],["jie, jos","moka"],["aš (ne)","nemoku"],["tu (ne)","nemoki"],["jis, ji (ne)","nemoka"],["mes (ne)","nemokame"],["jūs (ne)","nemokate"]
+],function(x){return [x[0]+"\n(mokėti)",x[1]]});
+
+add("groti",[
+["gitara","gitara"],["pianinas","pianinu"],["fortepijonas","fortepijonu"]
+],function(x){return [x[0]+"\n(groju …)",x[1]]});
+
+add("zaisti",[
+["šachmatai","šachmatais"],["šaškės","šaškėmis"],["kompiuteris","kompiuteriu"]
+],function(x){return [x[0]+"\n(žaidžiu …)",x[1]]});
+
+add("acc",[
+["futbolas","futbolą"],["krepšinis","krepšinį"],["tenisas","tenisą"],["filmas","filmą"],["knyga","knygą"],["televizorius","televizorių"],["koncertas","koncertą"],["paroda","parodą"]
+],function(x){return [x[0]+"\n(žaidžiu / žiūriu / skaitau …)",x[1]]});
+
+add("locpl",[
+["kalnai","kalnuose"],["viešbučiai","viešbučiuose"],["muziejai","muziejuose"],["parodos","parodose"],["kavinės","kavinėse"],["šalys","šalyse"],["turgūs","turguose"],["koncertai","koncertuose"],
+["pilys","pilyse"],["sodybos","sodybose"],["miestai","miestuose"],["fotografijos","fotografijose"],["stotys","stotyse"]
+],function(x){return [x[0]+"\n(buvome …)",x[1]]});
+
+add("pacc",[
+["aš","mane"],["tu","tave"],["jis","jį"],["ji","ją"],["mes","mus"],["jūs","jus"],["jie","juos"],["jos","jas"]
+],function(x){return [x[0]+"\n(ką?)",x[1]]});
+
+add("pinst",[
+["aš","manimi"],["tu","tavimi"],["jis","juo"],["ji","ja"],["mes","mumis"],["jūs","jumis"],["jie","jais"],["jos","jomis"]
+],function(x){return [x[0]+"\n(su …)",x[1]]});
+
+add("tense",[
+["keliauti","keliavau"],["grybauti","grybavau"],["žaisti","žaidžiau"],["dainuoti","dainavau"],["važinėti","važinėjau"],["žiūrėti","žiūrėjau"]
+],function(x){return [x[0]+"\n(vakar aš …)",x[1]]});
+
+add("tense2",[
+["žiūrėti","žiūriu"],["groti","groju"],["slidinėti","slidinėju"],["klausyti","klausau"],["šokti","šoku"],["žvejoti","žvejoju"],["žaisti","žaidžiu"]
+],function(x){return [x[0]+"\n(dabar aš …)",x[1]]});
+
+add("tense3",[
+["sportuoti","sportuosiu"],["keliauti","keliausiu"],["klausyti","klausysiu"],["šokti","šoksiu"],["bėgioti","bėgiosiu"],["groti","grosiu"]
+],function(x){return [x[0]+"\n(rytoj aš …)",x[1]]});
+
+var cat="all",dir="lt",deck=[],known=0,flipped=false,pos=0;
+var CATS=[["all","Все"],["culture","Культура"],["sport","Спорт и игры"],["travel","Путешествия"],["verbs","Глаголы"],["phrases","Фразы"],["moka","Mokėti"],["groti","Groti + твор."],["zaisti","Žaisti + твор."],["acc","Вин. п."],["locpl","Мест. п. мн. ч."],["pacc","Местоимения: вин."],["pinst","Местоимения: твор."],["tense","Прошедшее"],["tense2","Настоящее"],["tense3","Будущее"]];
+var DIRS=[["lt","Литовский → русский"],["ru","Русский → литовский"]];
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function build(){
+  deck=DATA.filter(function(d){return cat==="all"||d[2]===cat});
+  shuf(deck);known=0;flipped=false;pos=0;render();
+}
+function chips(id,list,cur,fn){
+  var el=document.getElementById(id);el.innerHTML="";
+  list.forEach(function(x){
+    var b=document.createElement("button");b.className="chip"+(x[0]===cur?" on":"");b.textContent=x[1];
+    b.onclick=function(){fn(x[0])};el.appendChild(b);
+  });
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function side(txt){
+  var parts=txt.split("\n");
+  var main=parts[0];
+  var h='<div class="word'+(main.length>18?' long':'')+'">'+esc(main)+'</div>';
+  if(parts[1])h+='<div class="sub">'+esc(parts[1])+'</div>';
+  return h;
+}
+function render(){
+  chips("cats",CATS,cat,function(v){cat=v;build()});
+  chips("dirs",DIRS,dir,function(v){dir=v;flipped=false;render()});
+  document.getElementById("left").textContent="Осталось: "+deck.length;
+  document.getElementById("known").textContent="Знаю: "+known;
+  var st=document.getElementById("stage");
+  if(!deck.length){
+    st.innerHTML='<div class="done"><b>Готово!</b>Вы прошли все карточки. Нажмите «Начать заново», чтобы повторить.</div>';
+    return;
+  }
+  if(pos>=deck.length)pos=deck.length-1;
+  if(pos<0)pos=0;
+  var c=deck[pos],front,back,fixed=(c[2]==="moka"||c[2]==="groti"||c[2]==="zaisti"||c[2]==="acc"||c[2]==="locpl"||c[2]==="pacc"||c[2]==="pinst"||c[2]==="tense"||c[2]==="tense2"||c[2]==="tense3");
+  if(fixed||dir==="lt"){front=c[0];back=c[1]}else{front=c[1];back=c[0]}
+  document.getElementById("note").textContent=fixed?"В этих карточках направление всегда одно: форма → нужная форма.":"";
+  st.innerHTML='<div class="nav"><button class="arrow" id="prev" aria-label="Предыдущая карточка"'+(pos===0?' disabled':'')+'>←</button>'
+    +'<div class="pos">'+(pos+1)+' из '+deck.length+'</div>'
+    +'<button class="arrow" id="next" aria-label="Следующая карточка"'+(pos===deck.length-1?' disabled':'')+'>→</button></div>'
+    +'<div class="scene"><div class="card'+(flipped?' flip':'')+'" id="card">'
+    +'<div class="face">'+side(front)+'<div class="hint">нажмите, чтобы перевернуть</div></div>'
+    +'<div class="face back">'+side(back)+'</div></div></div>'
+    +'<div class="btns"><button class="btn again" id="again">Повторить</button><button class="btn ok" id="ok">Знаю</button></div>';
+  var card=document.getElementById("card");
+  card.onclick=function(){if(swiped){swiped=false;return}flip()};
+  card.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  card.addEventListener("touchend",function(e){
+    var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){swiped=true;go(dx<0?1:-1)}
+  });
+  document.getElementById("prev").onclick=function(){go(-1)};
+  document.getElementById("next").onclick=function(){go(1)};
+  document.getElementById("ok").onclick=function(){deck.splice(pos,1);known++;flipped=false;render()};
+  document.getElementById("again").onclick=function(){deck.push(deck.splice(pos,1)[0]);flipped=false;render()};
+}
+var tx=0,ty=0,swiped=false;
+function flip(){var el=document.getElementById("card");if(!el)return;flipped=!flipped;el.classList.toggle("flip")}
+function go(step){
+  var n=pos+step;
+  if(n<0||n>=deck.length)return;
+  pos=n;flipped=false;render();
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft"){go(-1)}
+  else if(e.key==="ArrowRight"){go(1)}
+  else if((e.key===" "||e.key==="Enter")&&e.target===document.body){e.preventDefault();flip()}
+});
+document.getElementById("shuffle").onclick=function(){shuf(deck);flipped=false;pos=0;render()};
+document.getElementById("reset").onclick=build;
+build();
+</script>
+</body>
+</html>

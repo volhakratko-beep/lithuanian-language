@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 20</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" title="Урок 17">17</a><a href="../../lesson-18/" title="Урок 18">18</a><a href="../../lesson-19/" title="Урок 19">19</a><a href="../../lesson-20/" class="cur" aria-current="page" title="Урок 20">20</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 20 · Ką mėgsti veikti laisvalaikiu?</h1>
+  <div class="sub">Sėkmės! 2 · свободное время и путешествия, mėgti / patikti / mokėti, žaisti и groti, местный падеж мн. ч., местоимения (mane, su manimi), три времени</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «laisvalaikis»?", ["свободное время", "отпуск", "выходной", "каникулы"], 0, "Laisvalaikis — свободное время."],
+["Что значит «koncertas»?", ["концерт", "спектакль", "выставка", "фильм"], 0, "Koncertas — концерт."],
+["Что значит «spektaklis»?", ["спектакль", "концерт", "выставка", "фильм"], 0, "Spektaklis — спектакль."],
+["Что значит «paroda»?", ["выставка", "концерт", "картина", "скульптура"], 0, "Paroda — выставка."],
+["Что значит «paveikslas»?", ["картина", "фотография", "скульптура", "выставка"], 0, "Paveikslas — картина."],
+["Что значит «skulptūra»?", ["скульптура", "картина", "фотография", "выставка"], 0, "Skulptūra — скульптура."],
+["Что значит «pianinas»?", ["пианино", "гитара", "рояль", "скрипка"], 0, "Pianinas — пианино."],
+["Что значит «fortepijonas»?", ["рояль", "пианино", "гитара", "орган"], 0, "Fortepijonas — рояль."],
+["Что значит «šachmatai»?", ["шахматы", "шашки", "теннис", "футбол"], 0, "Šachmatai — шахматы."],
+["Что значит «šaškės»?", ["шашки", "шахматы", "баскетбол", "теннис"], 0, "Šaškės — шашки."],
+["Что значит «krepšinis»?", ["баскетбол", "футбол", "теннис", "волейбол"], 0, "Krepšinis — баскетбол."],
+["Что значит «baseinas»?", ["бассейн", "стадион", "озеро", "море"], 0, "Baseinas — бассейн."],
+["Что значит «stadionas»?", ["стадион", "бассейн", "зал", "театр"], 0, "Stadionas — стадион."],
+["Что значит «eilė»?", ["ряд", "место", "зал", "касса"], 0, "Eilė — ряд."],
+["Что значит «vieta»?", ["место", "ряд", "зал", "билет"], 0, "Vieta — место."],
+["Что значит «salė»?", ["зал", "место", "ряд", "касса"], 0, "Salė — зал."],
+["Что значит «kelionė»?", ["путешествие, поездка", "отпуск", "багаж", "самолёт"], 0, "Kelionė — путешествие, поездка."],
+["Что значит «lėktuvas»?", ["самолёт", "поезд", "автобус", "багаж"], 0, "Lėktuvas — самолёт."],
+["Что значит «bagažas»?", ["багаж", "билет", "касса", "самолёт"], 0, "Bagažas — багаж."],
+["Что значит «bagažo saugykla»?", ["камера хранения", "касса", "вход", "информация"], 0, "Bagažo saugykla — камера хранения."],
+["Что значит «sodyba»?", ["усадьба, дача", "деревня", "лес", "дом"], 0, "Sodyba — усадьба, дача."],
+["Что значит «kaimas»?", ["деревня", "усадьба", "город", "лес"], 0, "Kaimas — деревня."],
+["Что значит «ežeras»?", ["озеро", "река", "море", "лес"], 0, "Ežeras — озеро."],
+["Что значит «upė»?", ["река", "озеро", "море", "горы"], 0, "Upė — река."],
+["Что значит «kalnai»?", ["горы", "лес", "море", "озеро"], 0, "Kalnai — горы."],
+["Что значит «ruduo»?", ["осень", "весна", "лето", "зима"], 0, "Ruduo — осень."],
+["Что значит «pavasaris»?", ["весна", "осень", "лето", "зима"], 0, "Pavasaris — весна."],
+["Что значит «mėgti»?", ["любить", "уметь", "нравиться", "делать"], 0, "Mėgti — любить."],
+["Что значит «mokėti»?", ["уметь", "любить", "знать", "учить"], 0, "Mokėti — уметь."],
+["Что значит «grįžti»?", ["вернуться", "поехать", "уехать", "отдохнуть"], 0, "Grįžti — вернуться."],
+["Что значит «pailsėti»?", ["отдохнуть", "вернуться", "путешествовать", "заниматься спортом"], 0, "Pailsėti — отдохнуть."],
+["Что значит «grybauti»?", ["собирать грибы", "рыбачить", "бегать", "плавать"], 0, "Grybauti — собирать грибы."],
+["Что значит «žvejoti»?", ["рыбачить", "собирать грибы", "плавать", "бегать"], 0, "Žvejoti — рыбачить."],
+["Что значит «slidinėti»?", ["кататься на лыжах", "бегать", "плавать", "ходить пешком"], 0, "Slidinėti — кататься на лыжах."],
+["Что значит «skristi»?", ["лететь", "ехать", "плыть", "идти"], 0, "Skristi — лететь."],
+["Что значит «labiau»?", ["больше, сильнее", "очень", "немного", "меньше"], 0, "Labiau — больше, сильнее."],
+["Что лишнее: opera, sportas, spektaklis, baletas?", ["sportas", "opera", "spektaklis", "baletas"], 0, "Sportas — спорт, остальное театр и музыка."],
+["Что лишнее: bėgioti, groti, plaukioti, slidinėti?", ["groti", "bėgioti", "plaukioti", "slidinėti"], 0, "Groti — играть на инструменте, остальное спорт."],
+["Что лишнее: vasara, ruduo, kelionė, žiema?", ["kelionė", "vasara", "ruduo", "žiema"], 0, "Kelionė — поездка, остальное времена года."],
+["Что лишнее: lėktuvas, traukinys, automobilis, bagažas?", ["bagažas", "lėktuvas", "traukinys", "automobilis"], 0, "Bagažas — багаж, остальное транспорт."],
+["Что лишнее: kaimas, jūra, ežeras, upė?", ["kaimas", "jūra", "ežeras", "upė"], 0, "Kaimas — деревня, остальное водоёмы."],
+["Как спросить «Что вы любите делать в свободное время?»", ["Ką mėgstate veikti laisvalaikiu?", "Ką mėgstate valgyti laisvalaikiu?", "Kur mėgstate veikti laisvalaikiu?", "Kada mėgstate veikti laisvalaikiu?"], 0, "Veikti — делать."],
+["Как пожелать счастливого пути?", ["Geros kelionės!", "Gero apetito!", "Gerų atostogų!", "Gero vakaro!"], 0, "Kelionė — поездка."],
+["Что значит «Man labiau patinka dainuoti»?", ["Мне больше нравится петь", "Я очень люблю петь", "Мне совсем не нравится петь", "Я не умею петь"], 0, "Labiau — больше."],
+["Что означает табличка «Įėjimas nemokamas»?", ["Вход бесплатный", "Входа нет", "Вход платный", "Выход"], 0, "Nemokamas — бесплатный."],
+["Что означает табличка «Prašom neliesti!»?", ["Просим не трогать!", "Просим войти!", "Просим подождать!", "Просим не курить!"], 0, "Liesti — трогать."],
+["Ar tu ... žaisti šachmatais? — Taip, moku.", ["moki", "moku", "moka", "mokate"], 0, "Tu moki."],
+["Mes gerai ... slidinėti.", ["mokame", "moku", "moka", "mokate"], 0, "Mes mokame."],
+["Ar jūs ... groti pianinu?", ["mokate", "mokame", "moki", "moka"], 0, "Jūs mokate."],
+["Aš ... žaisti teniso. (не умею)", ["nemoku", "nemoka", "nemoki", "nemokame"], 0, "Aš nemoku."],
+["Jis ... plaukioti. (не умеет)", ["nemoka", "nemoku", "nemoki", "nemokate"], 0, "Jis nemoka."],
+["Jis groja ... (gitara).", ["gitara", "gitarą", "gitaros", "gitarai"], 0, "groti + творительный: gitara."],
+["Aš groju ... (pianinas).", ["pianinu", "pianiną", "pianino", "pianinas"], 0, "groti + творительный: pianinu."],
+["Ar jūs žaidžiate ... (šachmatai)?", ["šachmatais", "šachmatus", "šachmatai", "šachmatų"], 0, "žaisti (во что) + творительный."],
+["Jie žaidžia ... (šaškės).", ["šaškėmis", "šaškes", "šaškės", "šaškių"], 0, "-ės → -ėmis."],
+["Berniukas žaidžia ... (kompiuteris).", ["kompiuteriu", "kompiuterį", "kompiuteris", "kompiuterio"], 0, "-is → -iu."],
+["Mes žaidžiame ... (futbolas).", ["futbolą", "futbolas", "futbolu", "futbolo"], 0, "žaisti (спорт) + винительный."],
+["Aš vakare skaitau ... (knyga).", ["knygą", "knyga", "knygos", "knygai"], 0, "skaityti + винительный."],
+["Šeštadienį jie žiūri ... (filmas).", ["filmą", "filmas", "filmu", "filmo"], 0, "žiūrėti + винительный."],
+["Žiemą mes slidinėjame ... (kalnai).", ["kalnuose", "kalnai", "kalnus", "kalnų"], 0, "Местный мн. ч.: -uose."],
+["Turistai gyvena ... (viešbučiai).", ["viešbučiuose", "viešbučiai", "viešbučius", "viešbučių"], 0, "-iai → -iuose."],
+["Jie pietauja ... (kavinės).", ["kavinėse", "kavinės", "kavines", "kavinių"], 0, "-ės → -ėse."],
+["Savaitgalį buvome ... (parodos).", ["parodose", "parodos", "parodas", "parodų"], 0, "-os → -ose."],
+["Ar jūs jau buvote ... (turgūs)?", ["turguose", "turgūs", "turgus", "turgų"], 0, "-us → -uose."],
+["Mes buvome ... (muziejai).", ["muziejuose", "muziejai", "muziejus", "muziejų"], 0, "-ai → -uose."],
+["Jie gyvena ... (šalys).", ["šalyse", "šalys", "šalis", "šalių"], 0, "-ys → -yse."],
+["Gal nori ateiti pas ...? (я)", ["mane", "manimi", "aš", "mano"], 0, "Pas + винительный: mane."],
+["Ar susitinkame pas ...? (вы)", ["jus", "jumis", "jūs", "jų"], 0, "Pas + винительный: jus."],
+["Aš noriu važiuoti su ... (ты) prie jūros.", ["tavimi", "tave", "tau", "tavo"], 0, "su + творительный: tavimi."],
+["Ar eisi su ... (мы) į kavinę?", ["mumis", "mus", "mums", "mūsų"], 0, "su + творительный: mumis."],
+["Aš eisiu su ... (он) į kiną.", ["juo", "jį", "jam", "jo"], 0, "su + творительный: juo."],
+["Aš eisiu su ... (она) į kiną.", ["ja", "ją", "jai", "jos"], 0, "su + творительный: ja."],
+["Aš susitinku su ... (они, м.).", ["jais", "juos", "jiems", "jų"], 0, "su + творительный: jais."],
+["Aš susitinku su ... (они, ж.).", ["jomis", "jas", "joms", "jų"], 0, "su + творительный: jomis."],
+["Aš matau ... (она).", ["ją", "ja", "jai", "jos"], 0, "Винительный: ją."],
+["Aš matau ... (они, ж.).", ["jas", "jomis", "joms", "jų"], 0, "Винительный: jas."],
+["Vakar aš ... filmą.", ["žiūrėjau", "žiūriu", "žiūrėsiu", "žiūrėjo"], 0, "Прошедшее время: žiūrėjau."],
+["Dabar aš ... muzikos.", ["klausau", "klausysiu", "klausiau", "klauso"], 0, "Настоящее время: klausau."],
+["Rytoj aš ... knygą.", ["skaitysiu", "skaitau", "skaičiau", "skaito"], 0, "Будущее время: skaitysiu."],
+["Rytoj aš ... gitara.", ["grosiu", "groju", "grojau", "groja"], 0, "Будущее время: grosiu."],
+["Rytoj aš ... Palangoje.", ["keliausiu", "keliauju", "keliavau", "keliauja"], 0, "Будущее время: keliausiu."],
+["Vakar mes ... krepšinį.", ["žaidėme", "žaidžiame", "žaisime", "žaidžiau"], 0, "Прошедшее время: žaidėme."],
+["Ar tu ... muzikos? — Taip.", ["klausai", "klausau", "klauso", "klausote"], 0, "Tu klausai."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 21.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 20 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
