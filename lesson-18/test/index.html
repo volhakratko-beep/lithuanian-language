@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 18</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" title="Урок 17">17</a><a href="../../lesson-18/" class="cur" aria-current="page" title="Урок 18">18</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 18 · Kur jūs dirbate?</h1>
+  <div class="sub">Sėkmės! 2 · профессии и работа в офисе, nuo / iki + родительный, prieš / per / apie + винительный, длительность, дательный (кому?)</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «direktorius»?", ["директор", "бухгалтер", "клиент", "коллега"], 0, "Direktorius — директор."],
+["Что значит «kolega»?", ["коллега", "клиент", "директор", "сотрудник"], 0, "Kolega — коллега."],
+["Что значит «darbuotojas»?", ["сотрудник", "клиент", "коллега", "директор"], 0, "Darbuotojas — сотрудник."],
+["Что значит «klientas»?", ["клиент", "сотрудник", "коллега", "директор"], 0, "Klientas — клиент."],
+["Что значит «komandiruotė»?", ["командировка", "отпуск", "собрание", "перерыв"], 0, "Komandiruotė — командировка."],
+["Что значит «susirinkimas»?", ["собрание", "командировка", "подпись", "договор"], 0, "Susirinkimas — собрание."],
+["Что значит «kabinetas»?", ["кабинет", "бухгалтерия", "компания", "этаж"], 0, "Kabinetas — кабинет."],
+["Что значит «pietų pertrauka»?", ["обеденный перерыв", "выходной день", "отпуск", "рабочее время"], 0, "Pietų pertrauka — обеденный перерыв."],
+["Что значит «atostogos»?", ["отпуск, каникулы", "командировка", "выходной день", "перерыв"], 0, "Atostogos — отпуск, каникулы."],
+["Что значит «popierius»?", ["бумага", "принтер", "копия", "подпись"], 0, "Popierius — бумага."],
+["Что значит «spausdintuvas»?", ["принтер", "компьютер", "бумага", "копия"], 0, "Spausdintuvas — принтер."],
+["Что значит «sutartis»?", ["договор", "подпись", "письмо", "документ"], 0, "Sutartis — договор."],
+["Что значит «parašas»?", ["подпись", "договор", "копия", "письмо"], 0, "Parašas — подпись."],
+["Что значит «buhalterija»?", ["бухгалтерия", "администрация", "отдел кадров", "директор"], 0, "Buhalterija — бухгалтерия."],
+["Что значит «personalo skyrius»?", ["отдел кадров", "бухгалтерия", "администрация", "кабинет директора"], 0, "Personalo skyrius — отдел кадров."],
+["Что значит «išsiųsti»?", ["отправить", "получить", "подписать", "написать"], 0, "Išsiųsti — отправить."],
+["Что значит «gauti»?", ["получить", "отправить", "передать", "отнести"], 0, "Gauti — получить."],
+["Что значит «pasirašyti»?", ["подписать", "распечатать", "написать", "отправить"], 0, "Pasirašyti — подписать."],
+["Что значит «nunešti»?", ["отнести", "передать", "получить", "подождать"], 0, "Nunešti — отнести."],
+["Что значит «išspausdinti»?", ["распечатать", "подписать", "отправить", "сделать копию"], 0, "Išspausdinti — распечатать."],
+["Что значит «paskambinti»?", ["позвонить", "спросить", "сказать", "подождать"], 0, "Paskambinti — позвонить."],
+["Что значит «palaukti»?", ["подождать", "позвонить", "спросить", "отнести"], 0, "Palaukti — подождать."],
+["Что значит «baigti darbą»?", ["закончить работу", "начать работу", "быть в отпуске", "отправить письмо"], 0, "Baigti darbą — закончить работу."],
+["Что значит «prasidėti»?", ["начаться", "закончиться", "начать (что-то)", "закончить (что-то)"], 0, "Prasidėti — начаться."],
+["Что значит «užsiėmęs»?", ["занятый", "уставший", "свободный", "больной"], 0, "Užsiėmęs — занятый."],
+["Что значит «buhalteris»?", ["бухгалтер", "юрист", "инженер", "архитектор"], 0, "Buhalteris — бухгалтер."],
+["Что значит «teisininkas»?", ["юрист", "бухгалтер", "журналист", "инженер"], 0, "Teisininkas — юрист."],
+["Что значит «vairuotojas»?", ["водитель", "строитель", "продавец", "официант"], 0, "Vairuotojas — водитель."],
+["Что значит «statybininkas»?", ["строитель", "водитель", "архитектор", "инженер"], 0, "Statybininkas — строитель."],
+["Что значит «padavėjas»?", ["официант", "продавец", "парикмахер", "водитель"], 0, "Padavėjas — официант."],
+["Что значит «pardavėjas»?", ["продавец", "официант", "учитель", "менеджер"], 0, "Pardavėjas — продавец."],
+["Что значит «dėstytojas»?", ["преподаватель (вуз)", "учитель", "врач", "секретарь"], 0, "Dėstytojas — преподаватель (вуз)."],
+["Что значит «verslininkas»?", ["предприниматель", "менеджер", "директор", "юрист"], 0, "Verslininkas — предприниматель."],
+["Что значит «išsilavinimas»?", ["образование", "профессия", "специальность", "работа"], 0, "Išsilavinimas — образование."],
+["Что значит «aukštasis»?", ["высшее (образование)", "среднее", "начальное", "профессиональное"], 0, "Aukštasis — высшее (образование)."],
+["Где работает kirpėjas?", ["kirpykloje", "ligoninėje", "teatre", "mokykloje"], 0, "Kirpėjas — парикмахер, работает kirpykloje."],
+["Где работает aktorius?", ["teatre", "kirpykloje", "parduotuvėje", "poliklinikoje"], 0, "Aktorius — актёр, работает teatre."],
+["Где работает padavėjas?", ["restorane", "ligoninėje", "universitete", "kirpykloje"], 0, "Padavėjas — официант."],
+["Что лишнее: spausdintuvas, kompiuteris, popierius, telefonas?", ["popierius", "spausdintuvas", "kompiuteris", "telefonas"], 0, "Popierius — бумага, остальное техника."],
+["Что лишнее: įmonė, darbuotojas, kolega, klientas?", ["įmonė", "darbuotojas", "kolega", "klientas"], 0, "Įmonė — предприятие, остальные — люди."],
+["Что лишнее: paduoti, perduoti, nunešti, atostogauti?", ["atostogauti", "paduoti", "perduoti", "nunešti"], 0, "Atostogauti — быть в отпуске; остальные — передавать, нести."],
+["Как спросить «Где вы работаете?»", ["Kur jūs dirbate?", "Kada jūs dirbate?", "Kas jūs dirbate?", "Kiek jūs dirbate?"], 0, "Kur — где."],
+["Как спросить «Когда вы заканчиваете работу?»", ["Kada baigiate darbą?", "Kada prasideda darbas?", "Kur baigiate darbą?", "Kiek baigiate darbą?"], 0, "Baigti darbą — закончить работу."],
+["Что значит «Prašom pasirašyti čia»?", ["Распишитесь здесь", "Подождите здесь", "Напишите здесь", "Позвоните отсюда"], 0, "Pasirašyti — подписать."],
+["Как пожелать хорошего отпуска?", ["Gerų jums atostogų!", "Gero jums darbo!", "Gero jums kelio!", "Gero jums apetito!"], 0, "Atostogos — отпуск."],
+["Как попросить распечатать документы?", ["Ar galite išspausdinti šiuos dokumentus?", "Ar galite pasirašyti šiuos dokumentus?", "Ar galite nunešti šiuos dokumentus?", "Ar galite gauti šiuos dokumentus?"], 0, "Išspausdinti — распечатать."],
+["Что значит «Prašom paskambinti po valandos»?", ["Позвоните через час", "Позвоните час назад", "Позвоните в течение часа", "Позвоните около часа"], 0, "Po + род. п. — через (какое-то время)."],
+["Pietų pertrauka yra nuo ... iki pirmos valandos.", ["dvyliktos", "dvylikta", "dvyliktą", "dvyliktai"], 0, "nuo / iki + родительный: dvyliktos."],
+["Dirbame iki ... valandos.", ["penktos", "penkta", "penktą", "penktai"], 0, "iki + родительный: penktos."],
+["Atostogos yra nuo ... pirmos dienos.", ["birželio", "birželis", "birželį", "birželiui"], 0, "nuo + родительный: birželio."],
+["Atostogos yra iki ... dvidešimtos dienos.", ["liepos", "liepa", "liepą", "liepai"], 0, "nuo + родительный: liepos."],
+["Dirbu nuo ... iki ketvirtos valandos.", ["trečios", "trečia", "trečią", "trečiai"], 0, "nuo + родительный: trečios."],
+["Prieš ... buvau komandiruotėje.", ["mėnesį", "mėnuo", "mėnesio", "mėnesiui"], 0, "prieš + винительный: mėnesį."],
+["Per ... paskambinsiu.", ["pertrauką", "pertrauka", "pertraukos", "pertraukai"], 0, "per + винительный: pertrauką."],
+["Kalbėjome per ... .", ["susitikimą", "susitikimas", "susitikimo", "susitikimui"], 0, "per + винительный: susitikimą."],
+["Važiavau į darbą apie ... .", ["valandą", "valanda", "valandos", "valandai"], 0, "apie + винительный: valandą."],
+["Paskambinau prieš ... .", ["savaitę", "savaitė", "savaitės", "savaitei"], 0, "prieš + винительный: savaitę."],
+["Kiek laiko atostogausite? — ... .", ["Mėnesį", "Mėnuo", "Mėnesio", "Mėnesiui"], 0, "Длительность — винительный: mėnesį."],
+["Dirbau dvi ... .", ["valandas", "valandos", "valandų", "valandoms"], 0, "Длительность — винительный мн. ч.: valandas."],
+["Dirbau tris ... .", ["dienas", "dienos", "dienų", "dienoms"], 0, "Длительность — винительный мн. ч.: dienas."],
+["Dirbau keturis ... .", ["mėnesius", "mėnesiai", "mėnesių", "mėnesiams"], 0, "du / tris / keturis mėnesius."],
+["Kiek dienų būsi komandiruotėje? — ... .", ["Dvi dienas", "Dvi dienos", "Dviejų dienų", "Dviem dienoms"], 0, "Винительный мн. ч.: dvi dienas."],
+["Paskambinkite ... (klientas).", ["klientui", "klientas", "klientą", "kliento"], 0, "paskambinti + дательный: klientui."],
+["Paskambinkite ... (buhalteris).", ["buhalteriui", "buhalteris", "buhalterį", "buhalterio"], 0, "-is → -iui."],
+["Rašau laišką ... (dėstytoja).", ["dėstytojai", "dėstytoja", "dėstytoją", "dėstytojos"], 0, "-a → -ai."],
+["Perduokite ... (vadybininkė), kad susirinkimas bus rytoj.", ["vadybininkei", "vadybininkė", "vadybininkę", "vadybininkės"], 0, "-ė → -ei."],
+["Išsiunčiau informaciją ... (klientai).", ["klientams", "klientai", "klientus", "klientų"], 0, "Дательный мн. ч.: -ams."],
+["Prašom pasakyti ... (administratorė).", ["administratorei", "administratorė", "administratorę", "administratorės"], 0, "-ė → -ei."],
+["Paskambinkite ... (direktorės).", ["direktorėms", "direktorės", "direktores", "direktorių"], 0, "Дательный мн. ч.: -ėms."],
+["Prašom pasakyti ... (administratorius).", ["administratoriui", "administratorius", "administratorių", "administratoriaus"], 0, "-ius → -iui."],
+["... atostogas daug dirbau.", ["Prieš", "Per", "Nuo", "Iki"], 0, "Prieš atostogas — перед отпуском."],
+["... atostogas važiuosime į Nidą.", ["Per", "Prieš", "Nuo", "Iki"], 0, "Per atostogas — во время отпуска."],
+["Susirinkimas bus ... dviejų savaičių.", ["po", "nuo", "iki", "prieš"], 0, "Po + род. п. — через."],
+["Pietaujame ... dvyliktos iki pirmos.", ["nuo", "prieš", "per", "apie"], 0, "nuo ... iki — с ... до."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 19.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 18 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
