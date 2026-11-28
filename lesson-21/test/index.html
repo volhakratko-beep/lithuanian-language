@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 21</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" title="Урок 17">17</a><a href="../../lesson-18/" title="Урок 18">18</a><a href="../../lesson-19/" title="Урок 19">19</a><a href="../../lesson-20/" title="Урок 20">20</a><a href="../../lesson-21/" class="cur" aria-current="page" title="Урок 21">21</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 21 · Su gimtadieniu!</h1>
+  <div class="sub">Sėkmės! 2 · праздники и поздравления, даты (kada?), švęsti + винительный, linkėti + родительный, dovanoti / gauti, ačiū už</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «šventė»?", ["праздник", "подарок", "вечеринка", "юбилей"], 0, "Šventė — праздник."],
+["Что значит «gimtadienis»?", ["день рождения", "именины", "юбилей", "праздник"], 0, "Gimtadienis — день рождения."],
+["Что значит «vardadienis»?", ["именины", "день рождения", "юбилей", "вечеринка"], 0, "Vardadienis — именины."],
+["Что значит «jubiliejus»?", ["юбилей", "именины", "день рождения", "праздник"], 0, "Jubiliejus — юбилей."],
+["Что значит «vakarėlis»?", ["вечеринка", "праздник", "гость", "подарок"], 0, "Vakarėlis — вечеринка."],
+["Что значит «svečias»?", ["гость", "друг", "хозяин", "коллега"], 0, "Svečias — гость."],
+["Что значит «dovana»?", ["подарок", "открытка", "цветок", "торт"], 0, "Dovana — подарок."],
+["Что значит «atvirukas»?", ["открытка", "подарок", "письмо", "конфета"], 0, "Atvirukas — открытка."],
+["Что значит «gėlė»?", ["цветок", "свеча", "ёлка", "подарок"], 0, "Gėlė — цветок."],
+["Что значит «tortas»?", ["торт", "пирог", "печенье", "конфета"], 0, "Tortas — торт."],
+["Что значит «žvakutė»?", ["свечка", "ёлка", "цветок", "открытка"], 0, "Žvakutė — свечка."],
+["Что значит «saldainiai»?", ["конфеты", "печенье", "торты", "цветы"], 0, "Saldainiai — конфеты."],
+["Что значит «sausainiai»?", ["печенье", "конфеты", "пироги", "чашки"], 0, "Sausainiai — печенье."],
+["Что значит «pyragas»?", ["пирог", "торт", "печенье", "шоколад"], 0, "Pyragas — пирог."],
+["Что значит «puodukas»?", ["чашка", "чай", "тарелка", "подарок"], 0, "Puodukas — чашка."],
+["Что значит «Kalėdos»?", ["Рождество", "Пасха", "Новый год", "Сочельник"], 0, "Kalėdos — Рождество."],
+["Что значит «Kūčios»?", ["Сочельник", "Рождество", "Пасха", "Новый год"], 0, "Kūčios — Сочельник."],
+["Что значит «Velykos»?", ["Пасха", "Рождество", "Сочельник", "Новый год"], 0, "Velykos — Пасха."],
+["Что значит «margutis»?", ["пасхальное яйцо", "свеча", "конфета", "открытка"], 0, "Margutis — пасхальное яйцо."],
+["Что значит «eglutė»?", ["ёлочка", "свечка", "подарок", "цветок"], 0, "Eglutė — ёлочка."],
+["Что значит «fejerverkai»?", ["фейерверк", "флаг", "гимн", "свеча"], 0, "Fejerverkai — фейерверк."],
+["Что значит «himnas»?", ["гимн", "флаг", "президент", "праздник"], 0, "Himnas — гимн."],
+["Что значит «vėliava»?", ["флаг", "гимн", "президент", "праздник"], 0, "Vėliava — флаг."],
+["Что значит «prezidentas»?", ["президент", "директор", "профессор", "гость"], 0, "Prezidentas — президент."],
+["Что значит «sėkmė»?", ["успех, удача", "любовь", "счастье", "радость"], 0, "Sėkmė — успех, удача."],
+["Что значит «meilė»?", ["любовь", "успех", "счастье", "радость"], 0, "Meilė — любовь."],
+["Что значит «laimė»?", ["счастье", "любовь", "успех", "радость"], 0, "Laimė — счастье."],
+["Что значит «džiaugsmas»?", ["радость", "счастье", "любовь", "успех"], 0, "Džiaugsmas — радость."],
+["Что значит «laimingas»?", ["счастливый", "любимый", "уважаемый", "популярный"], 0, "Laimingas — счастливый."],
+["Что значит «mylimas»?", ["любимый", "счастливый", "уважаемый", "красочный"], 0, "Mylimas — любимый."],
+["Что значит «gerbiamas»?", ["уважаемый", "счастливый", "любимый", "популярный"], 0, "Gerbiamas — уважаемый."],
+["Что значит «švęsti»?", ["праздновать", "поздравлять", "приглашать", "желать"], 0, "Švęsti — праздновать."],
+["Что значит «sveikinti»?", ["поздравлять", "праздновать", "приглашать", "дарить"], 0, "Sveikinti — поздравлять."],
+["Что значит «linkėti»?", ["желать", "поздравлять", "дарить", "получать"], 0, "Linkėti — желать."],
+["Что значит «kviesti»?", ["приглашать", "поздравлять", "дарить", "праздновать"], 0, "Kviesti — приглашать."],
+["Что значит «dovanoti»?", ["дарить", "получать", "желать", "праздновать"], 0, "Dovanoti — дарить."],
+["Что значит «gauti»?", ["получать", "дарить", "желать", "приглашать"], 0, "Gauti — получать."],
+["Что такое Vasario šešiolikta (02-16)?", ["День восстановления Литовского государства", "День независимости Литвы (1990)", "День государства (Миндаугас)", "Новый год"], 0, "16 февраля — Lietuvos valstybės atkūrimo diena (1918)."],
+["Что такое Kovo vienuolikta (03-11)?", ["День восстановления независимости Литвы", "День восстановления Литовского государства", "День государства (Миндаугас)", "Пасха"], 0, "11 марта — независимость от СССР (1990)."],
+["Что такое Liepos šešta (07-06)?", ["День государства (коронация Миндаугаса)", "День восстановления независимости", "День восстановления государства", "Рождество"], 0, "6 июля — Lietuvos valstybės diena."],
+["Что лишнее: Velykos, šventė, Kalėdos, Naujieji metai?", ["šventė", "Velykos", "Kalėdos", "Naujieji metai"], 0, "Šventė — общее слово «праздник»."],
+["Что лишнее: sveikinti, švęsti, eiti, linkėti?", ["eiti", "sveikinti", "švęsti", "linkėti"], 0, "Eiti — идти, остальное про праздник."],
+["Что лишнее: meilė, laimė, atvirukas, džiaugsmas?", ["atvirukas", "meilė", "laimė", "džiaugsmas"], 0, "Atvirukas — открытка, остальное чувства."],
+["Что лишнее: atvirukas, svečias, gėlė, dovana?", ["svečias", "atvirukas", "gėlė", "dovana"], 0, "Svečias — гость, остальное предметы."],
+["Что лишнее: tortas, dovana, žvakutė, laimė?", ["laimė", "tortas", "dovana", "žvakutė"], 0, "Laimė — счастье."],
+["Как поздравить с днём рождения?", ["Su gimtadieniu!", "Su vardadieniu!", "Su švente!", "Su Kalėdomis!"], 0, "Gimtadienis — день рождения."],
+["Как поздравить с именинами?", ["Su vardadieniu!", "Su gimtadieniu!", "Su Velykomis!", "Su jubiliejumi!"], 0, "Vardadienis — именины."],
+["Как пожелать «Счастливого Нового года»?", ["Laimingų Naujųjų metų!", "Linksmų Velykų!", "Laimingos kelionės!", "Gerų atostogų!"], 0, "Naujieji metai — Новый год."],
+["Что значит «Sugalvok norą! Užpūsk žvakutes!»?", ["Загадай желание! Задуй свечки!", "Зажги свечи! Съешь торт!", "Спой песню! Задуй свечи!", "Открой подарок! Скажи спасибо!"], 0, "Norą — желание, užpūsti — задуть."],
+["Что значит «Ateik į svečius!»?", ["Приходи в гости!", "Приходи на работу!", "Приходи на экзамен!", "Приходи на концерт!"], 0, "Į svečius — в гости."],
+["Как поблагодарить за подарок?", ["Ačiū už dovaną!", "Ačiū už gėlę!", "Ačiū už darbą!", "Ačiū už pagalbą!"], 0, "Už + винительный: dovaną."],
+["Mano gimtadienis yra rugpjūčio ... (4) dieną.", ["ketvirtą", "ketvirta", "ketvirtos", "ketvirtai"], 0, "Дата с вопросом «Когда?» — винительный: ketvirtą."],
+["Šiandien yra rugsėjo ... diena. (2)", ["antra", "antrą", "antros", "antrai"], 0, "Какое сегодня число? — именительный: antra."],
+["Mano gimtadienis yra gegužės ... dieną. (3)", ["trečią", "trečia", "trečios", "trečiai"], 0, "Винительный: trečią."],
+["Gimtadienis yra balandžio ... dieną. (15)", ["penkioliktą", "penkiolikta", "penkioliktos", "penkiolikti"], 0, "Винительный: penkioliktą."],
+["Gruodžio ... dieną švenčiame Kalėdas. (24)", ["dvidešimt ketvirtą", "dvidešimt ketvirta", "dvidešimt ketvirtos", "dvidešimt ketvirti"], 0, "Винительный: dvidešimt ketvirtą."],
+["Kovo ... diena yra šventė. (11, какое число)", ["vienuolikta", "vienuoliktą", "vienuoliktos", "vienuolikti"], 0, "Именительный: vienuolikta."],
+["Aš švenčiu ... (gimtadienis) su draugais.", ["gimtadienį", "gimtadienis", "gimtadienio", "gimtadieniui"], 0, "švęsti + винительный: -is → -į."],
+["Jis švenčia ... (Kalėdos) su šeima.", ["Kalėdas", "Kalėdos", "Kalėdų", "Kalėdoms"], 0, "-os → -as."],
+["Mes švenčiame ... (Naujieji metai).", ["Naujuosius metus", "Naujieji metai", "Naujųjų metų", "Naujiesiems metams"], 0, "Винительный: Naujuosius metus."],
+["Mes švenčiame ... (šventė).", ["šventę", "šventė", "šventės", "šventei"], 0, "-ė → -ę."],
+["Mes švenčiame ... (gimtadieniai).", ["gimtadienius", "gimtadieniai", "gimtadienių", "gimtadieniams"], 0, "Мн. ч. вин. п.: -ius."],
+["Linkime jums ... (džiaugsmas).", ["džiaugsmo", "džiaugsmas", "džiaugsmą", "džiaugsmu"], 0, "linkėti + родительный: -as → -o."],
+["Linkime jums ... (sėkmė).", ["sėkmės", "sėkmė", "sėkmę", "sėkme"], 0, "-ė → -ės."],
+["Linkiu tau ... (meilė ir laimė).", ["meilės ir laimės", "meilė ir laimė", "meilę ir laimę", "meilei ir laimei"], 0, "Родительный: meilės, laimės."],
+["Dovanojau draugei ... (knyga).", ["knygą", "knyga", "knygos", "knygai"], 0, "dovanoti + винительный: -a → -ą."],
+["Gavau ... (atvirukas).", ["atviruką", "atvirukas", "atvirukų", "atvirukui"], 0, "-as → -ą."],
+["Gavau ... (saldainis).", ["saldainį", "saldainis", "saldainio", "saldainiu"], 0, "-is → -į."],
+["Gavau ... (gėlė).", ["gėlę", "gėlė", "gėlės", "gėlei"], 0, "-ė → -ę."],
+["Kristina per Kalėdas gavo daug ... (saldainiai).", ["saldainių", "saldainiai", "saldainius", "saldainiams"], 0, "Много чего? — родительный мн. ч.: -ių."],
+["Dovanojau jai daug ... (gėlės).", ["gėlių", "gėlės", "gėles", "gėlėms"], 0, "Родительный мн. ч.: -ių."],
+["Dovanojau jam daug ... (knygos).", ["knygų", "knygos", "knygas", "knygoms"], 0, "Родительный мн. ч.: -ų."],
+["Gavau daug ... (atvirukai).", ["atvirukų", "atvirukai", "atvirukus", "atvirukams"], 0, "Родительный мн. ч.: -ų."],
+["Ačiū už ... (dovana).", ["dovaną", "dovana", "dovanos", "dovanai"], 0, "už + винительный: -a → -ą."],
+["Ačiū už ... (gėlės).", ["gėles", "gėlės", "gėlių", "gėlėms"], 0, "Мн. ч. вин. п.: -ės → -es."],
+["Ačiū už ... (saldainiai).", ["saldainius", "saldainiai", "saldainių", "saldainiams"], 0, "Мн. ч. вин. п.: -iai → -ius."],
+["Ačiū už ... (knygos).", ["knygas", "knygos", "knygų", "knygoms"], 0, "Мн. ч. вин. п.: -os → -as."],
+["Ačiū už ... (atvirukai).", ["atvirukus", "atvirukai", "atvirukų", "atvirukams"], 0, "Мн. ч. вин. п.: -ai → -us."],
+["Ačiū už ... (atvirukas).", ["atviruką", "atvirukas", "atviruko", "atvirukui"], 0, "-as → -ą."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Это был последний урок учебника — можно переходить к повторению «Pasitikrinkime».":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 21 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
