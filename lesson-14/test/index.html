@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 14</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" class="cur" aria-current="page" title="Урок 14">14</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 14 · Važiuojame apsipirkti?</h1>
+  <div class="sub">Sėkmės! 2 · одежда и обувь, магазин и размер, прилагательные в винительном и мн. ч., tikti + дательный, šį / tą</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «kelnės»?",["брюки","юбка","платье","шорты"],0,"Kelnės — брюки (только мн. ч.)."],
+["Что значит «sijonas»?",["юбка","платье","блузка","пальто"],0,"Sijonas — юбка; suknelė — платье."],
+["Что значит «marškiniai»?",["рубашка","футболка","свитер","пиджак"],0,"Marškiniai — рубашка; marškinėliai — футболка."],
+["Что значит «marškinėliai»?",["футболка","рубашка","носки","майка-шорты"],0,"Marškinėliai — футболка."],
+["Что значит «švarkas»?",["пиджак","пальто","куртка","жилет"],0,"Švarkas — пиджак; paltas — пальто; striukė — куртка."],
+["Что значит «striukė»?",["куртка","пальто","пиджак","свитер"],0,"Striukė — куртка."],
+["Что значит «pirštinės»?",["перчатки","носки","шарф","шапка"],0,"Pirštinės — перчатки; kojinės — носки."],
+["Что значит «kojinės»?",["носки","перчатки","колготки","сандалии"],0,"Kojinės — носки."],
+["Что значит «kepurė»?",["шапка","шарф","перчатки","очки"],0,"Kepurė — шапка, кепка."],
+["Что значит «šalikas»?",["шарф","шапка","носки","перчатки"],0,"Šalikas — шарф."],
+["Что значит «sportbačiai»?",["кроссовки","сандалии","туфли","сапоги"],0,"Sportbačiai — кроссовки."],
+["Что значит «basutės»?",["сандалии","кроссовки","ботинки","носки"],0,"Basutės — сандалии."],
+["Что значит «maudymosi kostiumėlis»?",["купальник","костюм","пижама","халат"],0,"Maudytis — купаться."],
+["Какое слово не относится к обуви?",["šalikas","batai","bateliai","basutės"],0,"Šalikas — шарф."],
+["Какое слово не относится к одежде?",["kvitas","paltas","suknelė","džinsai"],0,"Kvitas — чек."],
+["Какое слово означает «размер»?",["dydis","kaina","kvitas","spalva"],0,"Dydis — размер; dydžio — родительный падеж."],
+["Что значит «matavimosi kabinos»?",["примерочные","касса","отдел одежды","склад"],0,"Pasimatuoti — примерить."],
+["Что значит «kvitas»?",["чек","скидка","размер","пакет"],0,"Kvitas — чек."],
+["Что значит «išpardavimas»?",["распродажа","скидка","размер","касса"],0,"Išpardavimas — распродажа."],
+["Что значит «vilnonis»?",["шерстяной","хлопковый","кожаный","синтетический"],0,"Vilna — шерсть."],
+["Что значит «medvilninis»?",["хлопковый","шерстяной","кожаный","льняной"],0,"Medvilnė — хлопок."],
+["Что значит «odinis»?",["кожаный","шерстяной","меховой","хлопковый"],0,"Oda — кожа."],
+["Что значит «margas»?",["пёстрый","однотонный","тёмный","светлый"],0,"Margas — пёстрый; vienspalvis — однотонный."],
+["Что значит «rausvas»?",["розовый","красный","оранжевый","фиолетовый"],0,"Rausvas — розовый."],
+["Что значит «žydras»?",["голубой","зелёный","коричневый","жёлтый"],0,"Žydras — голубой."],
+["Что значит «žieminis»?",["зимний","летний","осенний","весенний"],0,"Žiema — зима."],
+["Какое слово противоположно «vasarinis»?",["žieminis","vyriškas","odinis","margas"],0,"Vasarinis — летний; žieminis — зимний."],
+["Какое слово противоположно «tamsus»?",["šviesus","margas","vilnonis","rudas"],0,"Tamsus — тёмный; šviesus — светлый."],
+["Какое слово означает «детский»?",["vaikiškas","vyriškas","moteriškas","žieminis"],0,"Vaikas — ребёнок."],
+["Что значит «pasimatuoti»?",["примерить","купить","показать","носить"],0,"Pasimatuoti — примерить."],
+["Что значит «dėvėti»?",["носить (одежду)","стирать","шить","покупать"],0,"Dėviu kostiumą — ношу костюм."],
+["Что значит «apsirengti»?",["одеться","раздеться","примерить","купить"],0,"Apsirengti — одеться; nusirengti — раздеться."],
+["Что значит «apsiauti»?",["обуться","разуться","одеться","надеть шапку"],0,"Apsiauti — обуться; nusiauti — разуться."],
+["Что значит «apsipirkti»?",["сделать покупки","заплатить","примерить","показать"],0,"Važiuojame apsipirkti — едем за покупками."],
+["Что значит «Ar man tinka šis megztinis?»",["Мне идёт этот свитер?","Мне нужен этот свитер?","Сколько стоит этот свитер?","Где этот свитер?"],0,"Tikti — подходить, быть к лицу."],
+["Как сказать «Вам очень идёт этот костюм»?",["Jums labai tinka šis kostiumas.","Jūs labai tinkate šį kostiumą.","Jums labai tinka šį kostiumą.","Jus labai tinka šis kostiumas."],0,"Tinka + дательный падеж (jums) + именительный (kostiumas)."],
+["Man ___ juoda spalva. (не идёт)",["netinka","netinku","netinkate","netinkame"],0,"Man netinka — мне не идёт."],
+["___ labai tinka ši striukė. (ей)",["Jai","Ji","Ją","Jos"],0,"ji → jai."],
+["___ tinka šie batai. (тебе)",["Tau","Tu","Tave","Tavo"],0,"tu → tau."],
+["Kokio dydžio reikia? — Trisdešimt ___. (38)",["aštunto","aštuntas","aštuntą","aštuntu"],0,"Dydžio → родительный: trisdešimt aštunto."],
+["Koks jūsų dydis? — Keturiasdešimt ___. (42)",["antras","antro","antrą","antru"],0,"Koks dydis? — именительный: keturiasdešimt antras."],
+["Parodykite ___ megztinį. (margas)",["margą","margas","margo","margu"],0,"Винительный мужского рода: margą."],
+["Parodykite ___ paltą. (šviesus)",["šviesų","šviesus","šviesaus","šviesu"],0,"šviesus → šviesų."],
+["Parodykite ___ šaliką. (vilnonis)",["vilnonį","vilnonis","vilnonio","vilnoniu"],0,"vilnonis → vilnonį."],
+["Parodykite ___ suknelę. (marga)",["margą","marga","margos","margai"],0,"marga → margą."],
+["Parodykite ___ striukę. (šviesi)",["šviesią","šviesi","šviesios","šviesiai"],0,"šviesi → šviesią."],
+["Parodykite ___ kepurę. (vilnonė)",["vilnonę","vilnonė","vilnonės","vilnonei"],0,"vilnonė → vilnonę."],
+["Ieškau ___ batų. (vyriški)",["vyriškų","vyriški","vyriškus","vyriškiems"],0,"Ieškau + родительный: vyriškų batų."],
+["Parodykite ___ batus. (vyriški)",["vyriškus","vyriški","vyriškų","vyriškiems"],0,"Винительный мн. ч.: vyriškus batus."],
+["Ieškau moteriškų ___. (kelnės)",["kelnių","kelnės","kelnes","kelnėms"],0,"Родительный мн. ч.: kelnių."],
+["Parodykite moteriškas ___. (kelnės)",["kelnes","kelnės","kelnių","kelnėms"],0,"Винительный мн. ч.: kelnes."],
+["Ieškau žieminių ___. (batai)",["batų","batai","batus","batams"],0,"batai → batų."],
+["Norėčiau pasimatuoti ___ suknelę. (эту)",["šią","ši","šis","šie"],0,"ši suknelė → šią suknelę."],
+["Norėčiau pasimatuoti ___ sijoną. (ту)",["tą","tas","ta","tai"],0,"tas sijonas → tą sijoną."],
+["Norėčiau pasimatuoti ___ šortus. (эти)",["šiuos","šie","šias","šį"],0,"šie šortai → šiuos šortus."],
+["Norėčiau pasimatuoti ___ kelnes. (эти)",["šias","šios","šiuos","šią"],0,"šios kelnės → šias kelnes."],
+["Kur pirkai ___ džinsus? (те)",["tuos","tie","tas","tą"],0,"tie džinsai → tuos džinsus."],
+["Prašom parodyti ___ megztinį. (этот)",["šį","šis","šie","šią"],0,"šis megztinis → šį megztinį."],
+["Kaip paklausti, ar yra nuolaida?",["Ar yra nuolaida?","Kiek kainuoja nuolaida?","Ar nuolaida kvitas?","Kur nuolaida?"],0,"Ar yra nuolaida? — Есть ли скидка?"],
+["Что ответить на комплимент «Jums labai tinka!»?",["Ačiū!","Prašom!","Atsiprašau!","Gerai!"],0,"Ačiū! — спасибо."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 15.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 14 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
