@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 17</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" class="cur" aria-current="page" title="Урок 17">17</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 17 · Prašom duoti vaistų nuo skausmo!</h1>
+  <div class="sub">Sėkmės! 2 · симптомы и болезни, лекарства и аптека, скорая помощь, alergiškas + дательный, sirgti + творительный</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «vaistai»?",["лекарства","врач","больница","рецепт"],0,"Vaistai — лекарства."],
+["Что значит «receptas»?",["рецепт","таблетка","аптека","анализ"],0,"Receptas — рецепт (врача)."],
+["Что значит «tabletė»?",["таблетка","капли","сироп","спрей"],0,"Tabletė — таблетка."],
+["Что значит «lašai»?",["капли","спрей","сироп","таблетки"],0,"Lašai — капли (akių lašai — глазные)."],
+["Что значит «purškalas»?",["спрей","капли","сироп","мазь"],0,"Purškalas — спрей."],
+["Что значит «antibiotikai»?",["антибиотики","витамины","капли","таблетки"],0,"Antibiotikai — антибиотики."],
+["Что значит «vaistai nuo skausmo»?",["обезболивающие","жаропонижающие","от кашля","от аллергии"],0,"Skausmas — боль."],
+["Что значит «vaistai nuo kosulio»?",["от кашля","от насморка","от боли","от температуры"],0,"Kosulys — кашель."],
+["Что значит «sloga»?",["насморк","кашель","ангина","грипп"],0,"Sloga — насморк."],
+["Что значит «gripas»?",["грипп","ангина","насморк","бронхит"],0,"Gripas — грипп."],
+["Что значит «angina»?",["ангина","бронхит","грипп","аллергия"],0,"Angina — ангина."],
+["Что значит «plaučių uždegimas»?",["воспаление лёгких","бронхит","ангина","грипп"],0,"Plaučiai — лёгкие."],
+["Что значит «kraujospūdis»?",["давление","пульс","температура","анализ"],0,"Kraujas — кровь; kraujospūdis — давление."],
+["Что значит «greitoji pagalba»?",["скорая помощь","поликлиника","аптека","регистратура"],0,"Greitoji — скорая."],
+["Что значит «vemti»?",["рвать","кашлять","чихать","тошнить"],0,"Vemti — рвать; vėmiau — меня рвало."],
+["Что значит «Mane pykina»?",["Меня тошнит","Меня рвёт","У меня кашель","У меня насморк"],0,"Pykinti — тошнить."],
+["Что значит «viduriuoti»?",["иметь диарею","кашлять","рвать","лихорадить"],0,"Viduriuoju — у меня диарея."],
+["Что значит «kosėti»?",["кашлять","чихать","дышать","рвать"],0,"Kosėti — кашлять."],
+["Что значит «pasiskiepyti»?",["сделать прививку","принять лекарство","сдать кровь","вызвать врача"],0,"Pasiskiepyti nuo gripo — привиться от гриппа."],
+["Что значит «išsikviesti»?",["вызвать","записать","показать","вернуть"],0,"Išsikviesti greitąją — вызвать скорую."],
+["Что значит «padaryti tyrimus»?",["сдать анализы","принять лекарства","лечь в больницу","измерить давление"],0,"Tyrimas — исследование, анализ."],
+["Что значит «prieš valgį»?",["до еды","после еды","во время еды","вместо еды"],0,"Prieš — перед; po valgio — после еды."],
+["Что значит «po valgio»?",["после еды","до еды","на ночь","утром"],0,"Po valgio — после еды."],
+["Как сказать «два раза в день»?",["du kartus per dieną","dvi dienas","po dvi dienos","dvi dienų"],0,"Kartus per dieną — раза в день."],
+["Gerkite ___ tabletę. (по одной)",["po vieną","po viena","vieną po","vienas"],0,"Po vieną tabletę — по одной таблетке."],
+["Что значит «alergiškas»?",["аллергичный","больной","здоровый","нервный"],0,"Esu alergiškas — у меня аллергия."],
+["Esu alergiškas ___. (šokoladas)",["šokoladui","šokoladą","šokolado","šokoladu"],0,"alergiškas + дательный: šokoladui."],
+["Esu alergiškas ___. (sūris)",["sūriui","sūrį","sūrio","sūriu"],0,"-is → -iui."],
+["Esu alergiška ___. (kava)",["kavai","kavą","kavos","kava"],0,"-a → -ai."],
+["Esu alergiška ___. (varškė)",["varškei","varškę","varškės","varške"],0,"-ė → -ei."],
+["Esu alergiškas ___. (medus)",["medui","medų","medaus","medumi"],0,"-us → -ui."],
+["Esu alergiškas ___. (apelsinai)",["apelsinams","apelsinus","apelsinų","apelsinais"],0,"Мн. ч. дательный: -ams."],
+["Esu alergiška ___. (kiaušiniai)",["kiaušiniams","kiaušinius","kiaušinių","kiaušiniais"],0,"-iai → -iams."],
+["Esu alergiška ___. (citrinos)",["citrinoms","citrinas","citrinų","citrinomis"],0,"-os → -oms."],
+["Vaikai alergiški ___. (katės)",["katėms","kates","kačių","katėmis"],0,"-ės → -ėms."],
+["Brolis alergiškas ___. (šunys)",["šunims","šunis","šunų","šunimis"],0,"šunys → šunims."],
+["Alergija ___. (braškės)",["braškėms","braškes","braškių","braškėmis"],0,"Alergija + дательный: braškėms."],
+["Kuo jūs sergate? — Sergu ___. (gripas)",["gripu","gripas","gripą","gripo"],0,"Sirgti + творительный: gripu."],
+["Ji serga ___. (angina)",["angina","anginą","anginos","anginai"],0,"-a → -a."],
+["Aš sergu ___. (bronchitas)",["bronchitu","bronchitą","bronchito","bronchitas"],0,"-as → -u."],
+["Vaikas serga ___. (sloga)",["sloga","slogą","slogos","slogai"],0,"sloga → sloga."],
+["Draugė serga ___. (plaučių uždegimas)",["plaučių uždegimu","plaučių uždegimą","plaučių uždegimo","plaučių uždegimas"],0,"uždegimas → uždegimu."],
+["Что значит «Jums reikia gulėti»?",["Вам нужно лежать","Вам нужно гулять","Вам нужно спать","Вам нужно ехать"],0,"Gulėti — лежать."],
+["Что значит «Jums negalima vaikščioti»?",["Вам нельзя ходить","Вам нужно ходить","Вам не нужно ходить","Вам можно ходить"],0,"Negalima — нельзя."],
+["Что значит «Jums reikia gerti daug skysčių»?",["Вам нужно пить много жидкости","Вам нужно есть много","Вам нужно много спать","Вам нужно много ходить"],0,"Skystis — жидкость."],
+["Как попросить лекарство от боли в аптеке?",["Prašom duoti vaistų nuo skausmo.","Prašom duoti vaistai nuo skausmo.","Prašom duok vaistus skausmas.","Prašom vaistų skausmo."],0,"Duoti + родительный (vaistų) — «дайте лекарства»."],
+["Как попросить глазные капли?",["Prašom duoti akių lašų.","Prašom duoti akys lašai.","Prašom akių lašus.","Prašom duoti akis lašų."],0,"Akių lašai → akių lašų."],
+["«Kvieskite greitąją!» значит…",["Вызывайте скорую!","Звоните врачу!","Зовите мастера!","Ждите скорую!"],0,"Kviesti — звать, вызывать."],
+["Что значит «Koks jūsų kraujospūdis?»",["Какое у вас давление?","Какая у вас температура?","Какой у вас рост?","Какой у вас пульс?"],0,"Kraujospūdis — давление."],
+["Что значит «Ar esate alergiškas vaistams?»",["У вас аллергия на лекарства?","Вы принимаете лекарства?","Вы покупаете лекарства?","Вам нужны лекарства?"],0,"Vaistams — дательный (на что?)."],
+["Что значит «Ar karščiuojate?»",["У вас температура?","Вы кашляете?","Вам плохо?","Вам холодно?"],0,"Karščiuoti — иметь высокую температуру."],
+["Какая форма верна?",["Jums reikia daugiau ilsėtis.","Jums reikia daugiau ilsisi.","Jūs reikia ilsėtis.","Jums reikia ilsėjosi."],0,"Reikia + инфинитив."],
+["Ligonis vemia. Какое слово относится к симптомам?",["pykinti","vaistinė","receptas","kabinetas"],0,"Pykinti — тошнить; остальные — не симптомы."],
+["Какое слово не относится к лекарствам?",["kraujospūdis","lašai","purškalas","sirupas"],0,"Kraujospūdis — давление."],
+["Какое слово не относится к болезням?",["tabletė","gripas","angina","bronchitas"],0,"Tabletė — таблетка."],
+["Что значит «Nereceptiniai vaistai»?",["Безрецептурные лекарства","Рецептурные лекарства","Вредные лекарства","Дорогие лекарства"],0,"Receptas — рецепт; nereceptiniai — без рецепта."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 18.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 17 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
