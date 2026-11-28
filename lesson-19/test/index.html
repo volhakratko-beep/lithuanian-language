@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 19</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" title="Урок 16">16</a><a href="../../lesson-17/" title="Урок 17">17</a><a href="../../lesson-18/" title="Урок 18">18</a><a href="../../lesson-19/" class="cur" aria-current="page" title="Урок 19">19</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 19 · Ką tu studijuoji?</h1>
+  <div class="sub">Sėkmės! 2 · учёба и предметы, mokytis / nesimokyti, studijuoti + винительный, kelintoje auditorijoje / kelintame kurse, reikia + родительный</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «universitetas»?", ["университет", "колледж", "академия", "библиотека"], 0, "Universitetas — университет."],
+["Что значит «kolegija»?", ["колледж", "университет", "академия", "кафедра"], 0, "Kolegija — колледж."],
+["Что значит «biblioteka»?", ["библиотека", "аудитория", "деканат", "читальный зал"], 0, "Biblioteka — библиотека."],
+["Что значит «auditorija»?", ["аудитория", "библиотека", "кабинет директора", "деканат"], 0, "Auditorija — аудитория."],
+["Что значит «kursas»?", ["курс", "урок", "лекция", "семинар"], 0, "Kursas — курс."],
+["Что значит «paskaita»?", ["лекция", "семинар", "экзамен", "задание"], 0, "Paskaita — лекция."],
+["Что значит «egzaminas»?", ["экзамен", "тест", "оценка", "задание"], 0, "Egzaminas — экзамен."],
+["Что значит «pažymys»?", ["оценка", "диплом", "удостоверение", "тест"], 0, "Pažymys — оценка."],
+["Что значит «diplomas»?", ["диплом", "оценка", "удостоверение", "экзамен"], 0, "Diplomas — диплом."],
+["Что значит «tvarkaraštis»?", ["расписание", "задание", "упражнение", "учебник"], 0, "Tvarkaraštis — расписание."],
+["Что значит «užduotis»?", ["задание", "упражнение", "вопрос", "текст"], 0, "Užduotis — задание."],
+["Что значит «pratimas»?", ["упражнение", "задание", "вопрос", "страница"], 0, "Pratimas — упражнение."],
+["Что значит «namų darbas»?", ["домашнее задание", "упражнение", "экзамен", "лекция"], 0, "Namų darbas — домашнее задание."],
+["Что значит «puslapis»?", ["страница", "тетрадь", "текст", "книга"], 0, "Puslapis — страница."],
+["Что значит «vadovėlis»?", ["учебник", "словарь", "тетрадь", "книга"], 0, "Vadovėlis — учебник."],
+["Что значит «žodynas»?", ["словарь", "учебник", "тетрадь", "текст"], 0, "Žodynas — словарь."],
+["Что значит «rašiklis»?", ["ручка", "карандаш", "ластик", "тетрадь"], 0, "Rašiklis — ручка."],
+["Что значит «pieštukas»?", ["карандаш", "ручка", "ластик", "тетрадь"], 0, "Pieštukas — карандаш."],
+["Что значит «trintukas»?", ["ластик", "карандаш", "ручка", "линейка"], 0, "Trintukas — ластик."],
+["Что значит «sąsiuvinis»?", ["тетрадь", "учебник", "книга", "словарь"], 0, "Sąsiuvinis — тетрадь."],
+["Что значит «teisė»?", ["право (наука)", "медицина", "экономика", "журналистика"], 0, "Teisė — право (наука)."],
+["Что значит «vadyba»?", ["менеджмент", "экономика", "политология", "психология"], 0, "Vadyba — менеджмент."],
+["Что значит «dailė»?", ["искусство, живопись", "история", "география", "музыка"], 0, "Dailė — искусство, живопись."],
+["Что значит «paskolinti»?", ["одолжить", "забыть", "повторить", "знать"], 0, "Paskolinti — одолжить."],
+["Что значит «pamiršti»?", ["забыть", "повторить", "одолжить", "знать"], 0, "Pamiršti — забыть."],
+["Что значит «pakartoti»?", ["повторить", "забыть", "объяснить", "записать"], 0, "Pakartoti — повторить."],
+["Что значит «žinoti»?", ["знать", "забыть", "учить", "слушать"], 0, "Žinoti — знать."],
+["Что значит «klausyti»?", ["слушать", "говорить", "читать", "писать"], 0, "Klausyti — слушать."],
+["Что значит «išlaikyti egzaminą»?", ["сдать экзамен", "провалить экзамен", "писать экзамен", "принимать экзамен"], 0, "Išlaikyti egzaminą — сдать экзамен."],
+["Что значит «mokyti»?", ["учить, преподавать", "учиться", "знать", "повторять"], 0, "Mokyti — учить, преподавать."],
+["Что лишнее: chemija, fizika, matematika, vadovėlis?", ["vadovėlis", "chemija", "fizika", "matematika"], 0, "Vadovėlis — учебник, остальное предметы."],
+["Что лишнее: egzaminas, testas, pieštukas, užduotis?", ["pieštukas", "egzaminas", "testas", "užduotis"], 0, "Pieštukas — карандаш."],
+["Что лишнее: kursas, kolegija, universitetas, akademija?", ["kursas", "kolegija", "universitetas", "akademija"], 0, "Kursas — курс, остальное учебные заведения."],
+["Что лишнее: dėstytojas, profesorius, studentas, paskaita?", ["paskaita", "dėstytojas", "profesorius", "studentas"], 0, "Paskaita — лекция, остальное люди."],
+["Что лишнее: pažymėjimas, diplomas, dokumentas, kursas?", ["kursas", "pažymėjimas", "diplomas", "dokumentas"], 0, "Kursas — курс."],
+["Как спросить «На каком курсе ты учишься?»", ["Kelintame kurse tu studijuoji?", "Kelintoje auditorijoje tu studijuoji?", "Kokiame kurse tu studijuoji?", "Kada tu studijuoji?"], 0, "Kelintame kurse?"],
+["Как сказать «Извините, я не понимаю»?", ["Atsiprašau, aš nesuprantu.", "Atsiprašau, aš nežinau.", "Atsiprašau, aš nenoriu.", "Atsiprašau, aš negaliu."], 0, "Nesuprantu — не понимаю."],
+["Как попросить повторить?", ["Ar galite pakartoti?", "Ar galite užrašyti?", "Ar galite paskolinti?", "Ar galite išlaikyti?"], 0, "Pakartoti — повторить."],
+["Как попросить говорить медленнее?", ["Gal galite kalbėti lėčiau?", "Gal galite kalbėti garsiau?", "Gal galite kalbėti greičiau?", "Gal galite kalbėti vėliau?"], 0, "Lėčiau — медленнее."],
+["Что значит «Kaip sekėsi egzaminas?»", ["Как прошёл экзамен?", "Когда экзамен?", "Где экзамен?", "Какой экзамен?"], 0, "Sektis — удаваться, получаться."],
+["Что значит «Ar gali paskolinti pieštuką?»", ["Можешь одолжить карандаш?", "Можешь забрать карандаш?", "Можешь купить карандаш?", "Можешь повторить?"], 0, "Paskolinti — одолжить."],
+["Как ответить на просьбу одолжить ручку («Бери»)?", ["Imk.", "Ačiū.", "Atsiprašau.", "Nežinau."], 0, "Imk — бери."],
+["Aš ... lietuvių kalbos.", ["mokausi", "mokaisi", "mokosi", "mokomės"], 0, "Aš mokausi."],
+["Tu ... anglų kalbos.", ["mokaisi", "mokausi", "mokosi", "mokotės"], 0, "Tu mokaisi."],
+["Jis ... matematikos.", ["mokosi", "mokausi", "mokaisi", "mokomės"], 0, "Jis mokosi."],
+["Mes ... lietuvių kalbos.", ["mokomės", "mokotės", "mokausi", "mokosi"], 0, "Mes mokomės."],
+["Ar jūs ... prancūzų kalbos?", ["mokotės", "mokomės", "mokaisi", "mokosi"], 0, "Jūs mokotės."],
+["Ar jūsų vaikai ... Centro mokykloje?", ["mokosi", "mokausi", "mokaisi", "mokomės"], 0, "Jie mokosi."],
+["Aš ... mokykloje, aš studijuoju universitete.", ["nesimokau", "nesimoko", "nesimokai", "nesimokome"], 0, "Aš nesimokau."],
+["Kodėl tu ... biologijos?", ["nesimokai", "nesimokau", "nesimoko", "nesimokote"], 0, "Tu nesimokai."],
+["Mes ... matematikos.", ["nesimokome", "nesimokote", "nesimokau", "nesimoko"], 0, "Mes nesimokome."],
+["Jūs ... italų kalbos?", ["nesimokote", "nesimokome", "nesimokai", "nesimoko"], 0, "Jūs nesimokote."],
+["Paskaita bus ... auditorijoje (158).", ["šimtas penkiasdešimt aštuntoje", "šimtas penkiasdešimt aštunta", "šimtas penkiasdešimt aštuntą", "šimtas penkiasdešimt aštuntos"], 0, "Kelintoje? — местный падеж -oje."],
+["Seminaras bus ... auditorijoje (1).", ["pirmoje", "pirma", "pirmą", "pirmos"], 0, "Pirma → pirmoje."],
+["Egzaminas bus ... auditorijoje (3).", ["trečioje", "trečia", "trečią", "trečios"], 0, "Trečia → trečioje."],
+["Testas bus ... auditorijoje (10).", ["dešimtoje", "dešimta", "dešimtą", "dešimtos"], 0, "Dešimta → dešimtoje."],
+["Paskaita yra ... auditorijoje (21).", ["dvidešimt pirmoje", "dvidešimt pirma", "dvidešimt pirmą", "dvidešimt pirmos"], 0, "Pirma → pirmoje."],
+["Tomas studijuoja ... kurse.", ["trečiame", "trečias", "trečią", "trečio"], 0, "Kursas — мужской род: trečiame kurse."],
+["Kelintame kurse studijuoja tavo draugas? — Jis studijuoja ... kurse.", ["antrame", "antras", "antrą", "antroje"], 0, "Antrame kurse."],
+["Aš studijuoju ... (ekonomika).", ["ekonomiką", "ekonomika", "ekonomikos", "ekonomikai"], 0, "studijuoti + винительный: -a → -ą."],
+["Aš studijuoju ... (istorija).", ["istoriją", "istorija", "istorijos", "istorijai"], 0, "-ija → -iją."],
+["Aš studijuoju ... (medicina).", ["mediciną", "medicina", "medicinos", "medicinai"], 0, "-a → -ą."],
+["Aš studijuoju ... (teisė).", ["teisę", "teisė", "teisės", "teisei"], 0, "-ė → -ę."],
+["Man reikia ... (rašiklis).", ["rašiklio", "rašiklis", "rašiklį", "rašikliu"], 0, "reikia + родительный."],
+["Man reikia ... (knyga).", ["knygos", "knyga", "knygą", "knygai"], 0, "-a → -os."],
+["Man reikia ... (vadovėlis).", ["vadovėlio", "vadovėlis", "vadovėlį", "vadovėliu"], 0, "-is → -io."],
+["Man reikia ... (žodynas).", ["žodyno", "žodynas", "žodyną", "žodynu"], 0, "-as → -o."],
+["... paskaita bus pirmą valandą? — Istorijos paskaita.", ["Kokia", "Kelintoje", "Kada", "Kur"], 0, "Kokia — какая."],
+["... auditorijoje bus seminaras? — Šimtas pirmoje.", ["Kelintoje", "Kokioje", "Kada", "Kas"], 0, "Kelintoje — в какой по номеру."],
+["... rašysime testą? — Kitą antradienį vienuoliktą valandą.", ["Kada", "Kur", "Kas", "Kelintame"], 0, "Kada — когда."],
+["... jūs studijuojate? — Aš studijuoju biologiją.", ["Ką", "Kur", "Kada", "Kaip"], 0, "Ką — что."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 20.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 19 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
