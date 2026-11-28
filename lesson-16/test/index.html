@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Sėkmės! 2, урок 16</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1b;--muted:#6b6a65;--card:#fff;--line:#dcdad3;--accent:#c2410c;--ok:#2f7d4f;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--fg:#f1efe9;--muted:#a3a198;--card:#2a2926;--line:#3d3b36;--accent:#fb923c;--ok:#6fcf97;--okbg:#1f3a2b;--bad:#f87171;--badbg:#3f2220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qt{font-size:18px;font-weight:600;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:12px;font-size:15px;color:var(--fg);border-left:3px solid var(--accent);padding-left:10px}
+.next{margin-top:14px;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+.score{font-size:42px;font-weight:700;margin:6px 0}
+.rev{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.rev b{display:block;margin-bottom:4px}
+.good{color:var(--ok)} .wrong{color:var(--bad)}
+.back-link{display:inline-block;color:var(--muted);font-size:14px;text-decoration:none;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="app">
+<!--lesson-menu--><style>.lmenu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}.lmenu span{color:var(--muted);margin-right:2px}.lmenu a{min-width:34px;text-align:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);background:var(--card)}.lmenu a.cur{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}</style><nav class="lmenu" aria-label="Уроки"><span>Уроки:</span><a href="../../" title="Урок 1">1</a><a href="../../lesson-2/" title="Урок 2">2</a><a href="../../lesson-3/" title="Урок 3">3</a><a href="../../lesson-4/" title="Урок 4">4</a><a href="../../lesson-5/" title="Урок 5">5</a><a href="../../lesson-6/" title="Урок 6">6</a><a href="../../lesson-7/" title="Урок 7">7</a><a href="../../lesson-8/" title="Урок 8">8</a><a href="../../lesson-9/" title="Урок 9">9</a><a href="../../lesson-10/" title="Урок 10">10</a><a href="../../lesson-11/" title="Урок 11">11</a><a href="../../lesson-12/" title="Урок 12">12</a><a href="../../lesson-13/" title="Урок 13">13</a><a href="../../lesson-14/" title="Урок 14">14</a><a href="../../lesson-15/" title="Урок 15">15</a><a href="../../lesson-16/" class="cur" aria-current="page" title="Урок 16">16</a><a href="../../grammar/" title="Грамматика уроков">Грамматика</a></nav><!--/lesson-menu-->
+  <a class="back-link" href="../">← К уроку</a>
+  <h1>Тест · Урок 16 · Kada dirba šeimos gydytojas?</h1>
+  <div class="sub">Sėkmės! 2 · тело и здоровье, у врача, skauda / neskauda, geriau / blogiau, возраст (dveji metai), дательный падеж, месяцы и дата</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+var Q=[
+["Что значит «galva»?",["голова","рука","спина","нос"],0,"Galva — голова."],
+["Что значит «gerklė»?",["горло","желудок","нос","ухо"],0,"Gerklė — горло."],
+["Что значит «pilvas»?",["живот","спина","сердце","нога"],0,"Pilvas — живот; skrandis — желудок."],
+["Что значит «nugara»?",["спина","нога","рука","живот"],0,"Nugara — спина."],
+["Что значит «širdis»?",["сердце","глаз","зуб","палец"],0,"Širdis — сердце."],
+["Что значит «dantis»?",["зуб","глаз","палец","ухо"],0,"Dantis — зуб; odontologas — стоматолог."],
+["Что значит «ausis»?",["ухо","глаз","нос","рот"],0,"Ausis — ухо."],
+["Что значит «pirštas»?",["палец","рука","нога","ладонь"],0,"Pirštas — палец."],
+["Что значит «sveikata»?",["здоровье","болезнь","врач","больница"],0,"Sveikata — здоровье."],
+["Что значит «ligoninė»?",["больница","поликлиника","кабинет","аптека"],0,"Ligoninė — больница; poliklinika — поликлиника."],
+["Что значит «palata»?",["палата","кабинет","регистратура","отделение"],0,"Palata — больничная палата."],
+["Кто такой «odontologas»?",["стоматолог","хирург","терапевт","окулист"],0,"Odontologas — стоматолог."],
+["Кто такой «slaugytojas»?",["медбрат","врач","ветеринар","пациент"],0,"Slaugytojas — медбрат, slaugytoja — медсестра."],
+["Кто такой «veterinaras»?",["ветеринар","врач","фармацевт","пациент"],0,"Veterinaras — ветеринар."],
+["Что значит «šeimos gydytojas»?",["семейный врач","детский врач","зубной врач","хирург"],0,"Šeima — семья."],
+["Что значит «temperatūra»?",["температура","давление","пульс","вес"],0,"Temperatūra — температура."],
+["Что значит «Man skauda galvą»?",["У меня болит голова","У меня голова кружится","Мне холодно","Мне жарко"],0,"Skaudėti + винительный: skauda galvą."],
+["Что значит «Man bloga»?",["Мне плохо (тошнит)","Мне слабо","Мне жарко","Мне холодно"],0,"Man bloga — плохо, тошнит."],
+["Что значит «Man silpna»?",["Мне слабо","Мне плохо","Мне холодно","Мне больно"],0,"Silpna — слабо (нет сил)."],
+["Что значит «Man karšta»?",["Мне жарко","Мне холодно","Мне плохо","Мне слабо"],0,"Karšta — жарко; šalta — холодно."],
+["Как спросить «Как вы себя чувствуете?»",["Kaip jūs jaučiatės?","Kaip jūs jautėtės?","Kas jums yra?","Kur jums skauda?"],0,"Jaustis — чувствовать себя: jūs jaučiatės."],
+["Как сказать «я чувствую себя хуже, чем вчера»?",["Jaučiuosi blogiau negu vakar.","Jaučiuosi geriau negu vakar.","Jaučiuosi blogai vakar.","Jaučiatės blogiau vakar."],0,"Blogiau — хуже; negu — чем."],
+["Что значит «peršalti»?",["простудиться","выздороветь","заболеть","записаться"],0,"Peršalai? — Простудился?"],
+["Что значит «pasveikti»?",["выздороветь","заболеть","простудиться","лечь в больницу"],0,"Pasveikau — я выздоровел."],
+["Что значит «užsiregistruoti pas gydytoją»?",["записаться к врачу","прийти к врачу","вызвать врача","заплатить врачу"],0,"Užsiregistruoti — записаться, зарегистрироваться."],
+["Что значит «Sveik greičiau!»?",["Выздоравливай скорее!","Будь здоров!","Добрый день!","Хорошо отдохни!"],0,"Greičiau — быстрее."],
+["Что ответить на «Gaila, kad sergi»?",["Ačiū!","Prašom!","Viso gero!","Atsiprašau!"],0,"Благодарим за сочувствие: Ačiū."],
+["Man skauda ___. (galva)",["galvą","galva","galvos","galvai"],0,"Skauda + винительный: galvą."],
+["Man skauda ___. (dantis)",["dantį","dantis","danties","dančiu"],0,"dantis → dantį."],
+["Man skauda ___. (akis)",["akį","akis","akies","akiai"],0,"akis → akį."],
+["Man skauda ___. (ranka)",["ranką","ranka","rankos","rankai"],0,"ranka → ranką."],
+["Man skauda ___. (gerklė)",["gerklę","gerklė","gerklės","gerklei"],0,"gerklė → gerklę."],
+["Man skauda ___. (pilvas)",["pilvą","pilvas","pilvo","pilvu"],0,"pilvas → pilvą."],
+["Man skauda ___. (skrandis)",["skrandį","skrandis","skrandžio","skrandžiu"],0,"skrandis → skrandį."],
+["Man neskauda ___. (galva)",["galvos","galvą","galva","galvai"],0,"Neskauda + родительный: galvos."],
+["Man neskauda ___. (dantis)",["danties","dantį","dantis","dančiu"],0,"dantis → danties."],
+["Man neskauda ___. (širdis)",["širdies","širdį","širdis","širdimi"],0,"širdis → širdies."],
+["Jam neskauda ___. (pilvas)",["pilvo","pilvą","pilvas","pilvu"],0,"pilvas → pilvo."],
+["Jam neskauda ___. (skrandis)",["skrandžio","skrandį","skrandis","skrandžiu"],0,"skrandis → skrandžio."],
+["Jai neskauda ___. (nugara)",["nugaros","nugarą","nugara","nugarai"],0,"nugara → nugaros."],
+["Man skauda ___. (mn.: pirštai)",["pirštus","pirštai","pirštų","pirštams"],0,"Винительный мн. ч.: pirštus."],
+["Man neskauda ___. (mn.: rankos)",["rankų","rankas","rankos","rankoms"],0,"Родительный мн. ч.: rankų."],
+["Как будет «лучше» от «gerai»?",["geriau","geresnis","geresnė","gerasnis"],0,"Наречие: gerai → geriau."],
+["Как будет «хуже» от «blogai»?",["blogiau","blogesnis","blogas","blogiausias"],0,"blogai → blogiau."],
+["Как будет «быстрее» от «greitai»?",["greičiau","greitesnis","greitai","greitiau"],0,"greitai → greičiau."],
+["Как будет «больше» от «daug»?",["daugiau","daugesnis","dauguma","daug"],0,"daug → daugiau."],
+["Как будет «меньше» от «mažai»?",["mažiau","mažesnis","mažai","mažas"],0,"mažai → mažiau."],
+["Kiek jums metų? — Man dvidešimt ___ (25).",["penkeri","penki","penkių","penkis"],0,"С metai — собирательные числительные: penkeri."],
+["Man ___ metai. (2)",["dveji","du","dvi","dviejų"],0,"dveji metai."],
+["Man ___ metai. (3)",["treji","trys","trijų","tris"],0,"treji metai."],
+["Man ___ metai. (9)",["devyneri","devyni","devynių","devynis"],0,"devyneri metai."],
+["Дательный падеж от «vaikas»:",["vaikui","vaiką","vaiko","vaikas"],0,"-as → -ui."],
+["Дательный падеж от «sesuo»:",["seseriai","seserį","sesers","sesuo"],0,"sesuo → seseriai."],
+["Дательный падеж мн. ч. от «vaikai»:",["vaikams","vaikus","vaikų","vaikais"],0,"vaikai → vaikams."],
+["Kiek metų jūsų ___? (sūnus)",["sūnui","sūnų","sūnus","sūnaus"],0,"Дательный падеж: sūnui."],
+["Как сказать месяц «июнь»?",["birželis","liepa","gegužė","kovas"],0,"Birželis — июнь; liepa — июль."],
+["Как сказать месяц «ноябрь»?",["lapkritis","spalis","gruodis","rugsėjis"],0,"Lapkritis — ноябрь."],
+["«Lapkričio penkiolikta» — это…",["пятнадцатое ноября","пятое ноября","пятнадцатое октября","пятнадцатое декабря"],0,"Месяц в родительном падеже + порядковое числительное."]
+];
+
+var order,i,score,wrong,answered;
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){order=shuf(Q.map(function(_,k){return k}));i=0;score=0;wrong=[];show()}
+function show(){
+  var st=document.getElementById("stage");
+  document.getElementById("bar").style.width=(i/order.length*100)+"%";
+  document.getElementById("sc").textContent="Верно: "+score;
+  if(i>=order.length){return finish(st)}
+  document.getElementById("num").textContent="Вопрос "+(i+1)+" из "+order.length;
+  var q=Q[order[i]];answered=false;
+  var opts=shuf(q[1].map(function(t,k){return {t:t,c:k===q[2]}}));
+  var h='<div class="q"><p class="qt">'+esc(q[0])+'</p>';
+  opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+  h+='<div id="fb"></div></div>';
+  st.innerHTML=h;
+  var btns=st.querySelectorAll(".opt");
+  btns.forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;
+    var o=opts[+b.dataset.k];
+    btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add("ok")});
+    if(o.c){score++}else{b.classList.add("bad");wrong.push({q:q[0],a:q[1][q[2]],e:q[3]})}
+    document.getElementById("sc").textContent="Верно: "+score;
+    var last=(i+1>=order.length);
+    document.getElementById("fb").innerHTML='<div class="exp"><b class="'+(o.c?'good">Верно!':'wrong">Не совсем.')+'</b> '+esc(q[3])+'</div><button class="next" id="nx">'+(last?'Результат':'Дальше')+'</button>';
+    document.getElementById("nx").onclick=function(){i++;show()};
+  }});
+}
+function finish(st){
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("num").textContent="Готово";
+  var p=Math.round(score/order.length*100);
+  var msg=p>=90?"Отлично! Можно переходить к уроку 17.":p>=70?"Хорошо. Повторите ошибки ниже и переходите дальше.":"Стоит ещё раз пройти конспект урока 16 и повторить тест.";
+  var h='<div class="q"><div class="sub">Ваш результат</div><div class="score">'+score+' / '+order.length+'</div><p>'+msg+'</p>';
+  if(wrong.length){h+='<p class="qt">Разберите ошибки</p>';wrong.forEach(function(w){h+='<div class="rev"><b>'+esc(w.q)+'</b>Правильно: <span class="good">'+esc(w.a)+'</span><br>'+esc(w.e)+'</div>'})}
+  h+='<button class="next" id="again">Пройти ещё раз</button></div>';
+  st.innerHTML=h;
+  document.getElementById("again").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
